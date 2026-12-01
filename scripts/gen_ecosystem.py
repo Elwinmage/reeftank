@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the shared "Related projects" block in every README, every language.
 
-One source, every README of the eight repositories (55 files). Blocks are delimited by ecosystem:start/end markers
+One source, every README of the nine repositories (72 files). Blocks are delimited by ecosystem:start/end markers
 so re-running updates them in place -- same convention as the
 maintenance-section markers already used in ha-aquamedic-component.
 
@@ -652,6 +652,7 @@ ANCHORS = {
     ("ha-aquamedic-component", "de"): "## Unterstützte Geräte",
     ("ha-aquamedic-component", "es"): "## Dispositivos compatibles",
     ("ha-aquamedic-component", "it"): "## Dispositivi supportati",
+    ("ha-aquamedic-component", "nl"): "## Ondersteunde apparaten",
     ("ha-aquamedic-component", "pl"): "## Obsługiwane urządzenia",
     ("ha-aquamedic-component", "pt"): "## Dispositivos suportados",
     ("ha-reef-blueprints", "en"): "## Why a separate repository",
@@ -696,25 +697,22 @@ def targets() -> list[tuple[Path, str, str]]:
     out: list[tuple[Path, str, str]] = [
         (Path(f"{repo}/README.md"), repo, "en") for repo in REPOS
     ]
-    out.append(
-        (Path("reefbeatEnergyBackup/README.fr.md"), "reefbeatEnergyBackup", "fr")
-    )
-    for lang in ["fr", "de", "es", "it", "pl", "pt"]:
-        for repo in ["ha-reefbeat-component", "ha-reef-card", "ha-aquamedic-component"]:
-            out.append((Path(f"{repo}/doc/{lang}/README.{lang}.md"), repo, lang))
-    # These are translated into Dutch as well.
     for repo in [
+        "ha-reefbeat-component",
+        "ha-reef-card",
+        "ha-aquamedic-component",
+        "ha-vson-component",
         "ha-reef-maintenance-component",
         "ha-reef-blueprints",
         "ha-reeftank-component",
     ]:
         for lang in ["fr", "de", "es", "it", "nl", "pl", "pt"]:
             out.append((Path(f"{repo}/doc/{lang}/README.{lang}.md"), repo, lang))
-    # The catalog keeps its translations next to the English README.
-    for lang in ["fr", "de", "es", "it", "nl", "pl", "pt"]:
-        out.append(
-            (Path(f"reeftank-catalog/README.{lang}.md"), "reeftank-catalog", lang)
-        )
+    # The energy backup and the catalog keep their translations next to the
+    # English README.
+    for repo in ["reefbeatEnergyBackup", "reeftank-catalog"]:
+        for lang in ["fr", "de", "es", "it", "nl", "pl", "pt"]:
+            out.append((Path(f"{repo}/README.{lang}.md"), repo, lang))
     return out
 
 

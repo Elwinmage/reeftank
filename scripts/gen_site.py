@@ -39,6 +39,8 @@ from gen_flower import site_html as flower_html  # noqa: E402
 
 LANGS = ["en", "fr", "de", "es", "it", "pl", "pt"]
 PAGES = {lang: ("index.md" if lang == "en" else f"{lang}.md") for lang in LANGS}
+# The READMEs exist in Dutch as well; the site has no Dutch page yet.
+README_LANGS = [*LANGS, "nl"]
 
 # --------------------------------------------------------------------------
 # Statuses. Single source for the site; keep in sync with the README tables.
@@ -663,6 +665,7 @@ README_VIDEO_TITLE = {
     "de": "Demo-Videos",
     "es": "Vídeos de demostración",
     "it": "Video dimostrativi",
+    "nl": "Demovideo's",
     "pl": "Filmy demonstracyjne",
     "pt": "Vídeos de demonstração",
 }
@@ -738,6 +741,19 @@ VIDEO_LABELS = {
         "demo_aquamedic": "Demo Aqua Medic",
         "demo_aquarium": "Demo vista acquario",
         "demo_house": "Demo House View (vista 3D della casa)",
+    },
+    "nl": {
+        "demo_dose": "ReefDose-demo",
+        "demo_mat": "ReefMat-demo",
+        "demo_run": "ReefRun-demo",
+        "demo_maint": "Onderhoudsdemo",
+        "demo_ato": "ReefATO+-demo",
+        "demo_control": "ReefControl- & ReefControl-Power-demo",
+        "demo_led": "ReefLed-demo",
+        "demo_wave": "ReefWave-demo",
+        "demo_aquamedic": "Aqua Medic-demo",
+        "demo_aquarium": "Demo van de aquariumweergave",
+        "demo_house": "House View-demo (3D-weergave van het huis)",
     },
     "pl": {
         "demo_dose": "Demo ReefDose",
@@ -1436,7 +1452,7 @@ def readme_videos(root: Path = Path(".")) -> None:
         if not base.is_dir():
             print(f"skipped {repo} videos: {base} not found")
             continue
-        for lang in LANGS:
+        for lang in README_LANGS:
             page = (
                 base / "README.md"
                 if lang == "en"
