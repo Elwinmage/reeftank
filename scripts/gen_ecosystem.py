@@ -107,7 +107,8 @@ T: dict[str, dict[str, str]] = {
         ),
         "d_ha-aquamedic-component": (
             "Aqua Medic pumps through the Gizwits cloud API: EcoDrift and "
-            "SmartDrift wavemakers, DC Runner return and skimmer pumps."
+            "SmartDrift wavemakers, DC Runner return and skimmer pumps, "
+            "Reefdoser EVO 1, EVO 3 and EVO 5 dosing pumps."
         ),
         "d_ha-vson-component": (
             "VSON automatic fish feeders through the VSON cloud API: the WP8621 feeder (feed now, battery, low-food alert), plus generic detection of any other VSON device. The WP8621 can also run fully local on ESPHome."
@@ -173,7 +174,8 @@ T: dict[str, dict[str, str]] = {
         ),
         "d_ha-aquamedic-component": (
             "Pompes Aqua Medic via l'API cloud Gizwits : brasseurs EcoDrift et "
-            "SmartDrift, pompes DC Runner de remontée et d'écumeur."
+            "SmartDrift, pompes DC Runner de remontée et d'écumeur, pompes "
+            "doseuses Reefdoser EVO 1, EVO 3 et EVO 5."
         ),
         "d_ha-vson-component": (
             "Distributeurs de nourriture VSON via l'API cloud VSON : le distributeur WP8621 (nourrir, batterie, alerte réserve basse) et la détection générique de tout autre appareil VSON. Le WP8621 peut aussi fonctionner 100 % en local sous ESPHome."
@@ -240,7 +242,8 @@ T: dict[str, dict[str, str]] = {
         "d_ha-aquamedic-component": (
             "Aqua Medic-Pumpen über die Gizwits-Cloud-API: EcoDrift- und "
             "SmartDrift-Strömungspumpen, DC Runner Rückförder- und "
-            "Abschäumerpumpen."
+            "Abschäumerpumpen, Reefdoser EVO 1, EVO 3 und EVO 5 "
+            "Dosierpumpen."
         ),
         "d_ha-vson-component": (
             "VSON-Futterautomaten über die VSON-Cloud-API: der WP8621 (Füttern, Akku, Warnung bei wenig Futter) und generische Erkennung jedes anderen VSON-Geräts. Der WP8621 kann auch vollständig lokal mit ESPHome laufen."
@@ -309,7 +312,7 @@ T: dict[str, dict[str, str]] = {
         "d_ha-aquamedic-component": (
             "Bombas Aqua Medic a través de la API cloud Gizwits: bombas de "
             "movimiento EcoDrift y SmartDrift, bombas DC Runner de retorno y "
-            "de skimmer."
+            "de skimmer, bombas dosificadoras Reefdoser EVO 1, EVO 3 y EVO 5."
         ),
         "d_ha-vson-component": (
             "Comederos automáticos VSON a través de la API cloud VSON: el comedero WP8621 (alimentar, batería, aviso de poca comida) y detección genérica de cualquier otro dispositivo VSON. El WP8621 también puede funcionar totalmente local con ESPHome."
@@ -376,7 +379,7 @@ T: dict[str, dict[str, str]] = {
         "d_ha-aquamedic-component": (
             "Pompe Aqua Medic tramite l'API cloud Gizwits: pompe di movimento "
             "EcoDrift e SmartDrift, pompe DC Runner di risalita e dello "
-            "schiumatoio."
+            "schiumatoio, pompe dosometriche Reefdoser EVO 1, EVO 3 ed EVO 5."
         ),
         "d_ha-vson-component": (
             "Alimentatori automatici VSON tramite l'API cloud VSON: l'alimentatore WP8621 (alimenta, batteria, avviso cibo scarso) e rilevamento generico di qualsiasi altro dispositivo VSON. Il WP8621 può anche funzionare totalmente in locale con ESPHome."
@@ -445,7 +448,7 @@ T: dict[str, dict[str, str]] = {
         "d_ha-aquamedic-component": (
             "Aqua Medic-pompen via de Gizwits-cloud-API: EcoDrift- en "
             "SmartDrift-stromingspompen, DC Runner opvoer- en "
-            "afschuimerpompen."
+            "afschuimerpompen, Reefdoser EVO 1, EVO 3 en EVO 5 doseerpompen."
         ),
         "d_ha-vson-component": (
             "VSON automatische voederautomaten via de VSON-cloud-API: de WP8621-voederautomaat (voeren, accu, waarschuwing bij weinig voer) en generieke detectie van elk ander VSON-apparaat. De WP8621 kan ook volledig lokaal draaien op ESPHome."
@@ -513,7 +516,8 @@ T: dict[str, dict[str, str]] = {
         ),
         "d_ha-aquamedic-component": (
             "Pompy Aqua Medic przez chmurowe API Gizwits: pompy cyrkulacyjne "
-            "EcoDrift i SmartDrift, pompy DC Runner obiegowe i do odpieniacza."
+            "EcoDrift i SmartDrift, pompy DC Runner obiegowe i do odpieniacza, "
+            "pompy dozujące Reefdoser EVO 1, EVO 3 i EVO 5."
         ),
         "d_ha-vson-component": (
             "Automatyczne karmniki VSON przez chmurowe API VSON: karmnik WP8621 (karmienie, bateria, alert niskiego poziomu karmy) i generyczne wykrywanie dowolnego innego urządzenia VSON. WP8621 może też działać w pełni lokalnie na ESPHome."
@@ -580,7 +584,7 @@ T: dict[str, dict[str, str]] = {
         "d_ha-aquamedic-component": (
             "Bombas Aqua Medic através da API cloud Gizwits: bombas de "
             "circulação EcoDrift e SmartDrift, bombas DC Runner de retorno e "
-            "do escumador."
+            "do escumador, bombas doseadoras Reefdoser EVO 1, EVO 3 e EVO 5."
         ),
         "d_ha-vson-component": (
             "Alimentadores automáticos VSON através da API cloud VSON: o alimentador WP8621 (alimentar, bateria, aviso de pouca comida) e deteção genérica de qualquer outro dispositivo VSON. O WP8621 também pode funcionar totalmente local com ESPHome."

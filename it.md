@@ -108,6 +108,8 @@ Controlla le tue pompe Aqua Medic da Home Assistant tramite l'API cloud Gizwits 
 | **EcoDrift / SmartDrift x.1 / x.3** (di movimento) | ✅ |
 | **DC Runner x.1 / x.2 / x.3** (pompa di risalita) | ✅ |
 | **DC Runner** (pompa dello schiumatoio) | ✅ |
+| **Reefdoser EVO 3 / EVO 5** (pompa dosometrica) | ✅ |
+| **Reefdoser EVO 1** (pompa dosometrica) | 🧪 |
 
 <!-- generated:aqua-devices:end -->
 
@@ -124,6 +126,16 @@ Controlla le tue pompe Aqua Medic da Home Assistant tramite l'API cloud Gizwits 
 - Controllo portata (30–100%)
 - Programma a fasce orarie, fino a 48 fasce
 - Sensori di guasto diagnostici (marcia a secco, rotore bloccato, tensione, sovracorrente, sovratemperatura, UART)
+
+**Funzionalità Reefdoser EVO 1 / EVO 3 / EVO 5:**
+- Accensione/spegnimento, dosaggio manuale per canale
+- Programma di dosaggio per canale (fino a 24 dosi al giorno), modalità intervallo, attivazione del programma
+- Calibrazione guidata, un canale alla volta
+- Integratore per canale dal catalogo condiviso, dimensione del flacone e volume rimanente, giorni rimanenti con avviso di scorta bassa
+- Dosi e volume erogati oggi
+- Controllo sulla rete locale (EVO 3 / EVO 5)
+
+[![Guarda il video](https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg)](https://www.youtube.com/watch?v=NVk8CmkF0Xc)
 
 **Installazione:** Cerca «Aqua Medic» in *Impostazioni > Marketplace*.
 
@@ -242,6 +254,8 @@ La **Reef Card** per Home Assistant ti aiuta a gestire il tuo acquario di barrie
 | **ReefWave (RSWAVE25/45)** | ✅ | Vista animata della pompa, velocità e direzione, libreria delle onde, editor del programma a fasce orarie, gruppi di pompe |
 | **Aqua Medic EcoDrift / SmartDrift** | ✅ | Velocità della pompa sull'immagine, guasti, pausa alimentazione, editor del programma a fasce orarie |
 | **Aqua Medic DC Runner (return, skimmer)** | ✅ | Vista pompa di risalita o dello schiumatoio secondo il ruolo nell'integrazione, velocità, guasti, editor del programma a fasce orarie |
+| **Aqua Medic Reefdoser EVO 3 / EVO 5** | ✅ | La stessa vista della ReefDose: flacone di integratore e tubo colorato per canale, livello e giorni rimanenti, avanzamento della dose giornaliera, dosaggio manuale, editor del programma di dosaggio, calibrazione, coda delle prossime dosi |
+| **Aqua Medic Reefdoser EVO 1** | 🧪 | La stessa vista della ReefDose: flacone di integratore e tubo colorato per canale, livello e giorni rimanenti, avanzamento della dose giornaliera, dosaggio manuale, editor del programma di dosaggio, calibrazione, coda delle prossime dosi |
 | **Energy Backup (reefbeatEnergyBackup)** | ✅ | Flussi di energia di rete, batteria e pompe, disegnati con Power Flow Card Plus |
 | **VSON fish feeder (hacked, ESPHome)** | ✅ | Immagine viva della mangiatoia, fasce di alimentazione, avviso riserva, alimenta ora |
 | **Aquarium view (ha-reeftank-component)** | ✅ | La foto della tua vasca con dispositivi ed entità in tempo reale, acqua tinta dalle tue lampade, pesci e coralli animati, editor di scena a sette schede |
@@ -288,9 +302,10 @@ La **Reef Card** per Home Assistant ti aiuta a gestire il tuo acquario di barrie
 </tr>
 <tr>
 <td><a href="https://www.youtube.com/watch?v=9Gh4YE6Ck9g"><img src="https://img.youtube.com/vi/9Gh4YE6Ck9g/0.jpg" alt="Demo Aqua Medic" width="300"/></a><br/><em>Demo Aqua Medic</em></td>
-<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo vista acquario" width="300"/></a><br/><em>Demo vista acquario</em></td>
+<td><a href="https://www.youtube.com/watch?v=NVk8CmkF0Xc"><img src="https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg" alt="Demo Reefdoser EVO" width="300"/></a><br/><em>Demo Reefdoser EVO</em></td>
 </tr>
 <tr>
+<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo vista acquario" width="300"/></a><br/><em>Demo vista acquario</em></td>
 <td><a href="https://www.youtube.com/watch?v=MyXz5AVbtJI"><img src="https://img.youtube.com/vi/MyXz5AVbtJI/0.jpg" alt="Demo House View (vista 3D della casa)" width="300"/></a><br/><em>Demo House View (vista 3D della casa)</em></td>
 </tr>
 </table>

@@ -108,6 +108,8 @@ Steruj pompami Aqua Medic z Home Assistant za pomocą API chmury Gizwits (ten sa
 | **EcoDrift / SmartDrift x.1 / x.3** (cyrkulacyjna) | ✅ |
 | **DC Runner x.1 / x.2 / x.3** (pompa obiegowa) | ✅ |
 | **DC Runner** (pompa odpieniacza) | ✅ |
+| **Reefdoser EVO 3 / EVO 5** (pompa dozująca) | ✅ |
+| **Reefdoser EVO 1** (pompa dozująca) | 🧪 |
 
 <!-- generated:aqua-devices:end -->
 
@@ -124,6 +126,16 @@ Steruj pompami Aqua Medic z Home Assistant za pomocą API chmury Gizwits (ten sa
 - Sterowanie przepływem (30–100%)
 - Program przedziałów czasowych, do 48 przedziałów
 - Diagnostyczne czujniki usterek (praca na sucho, zablokowany wirnik, napięcie, przetężenie, przegrzanie, UART)
+
+**Funkcje Reefdoser EVO 1 / EVO 3 / EVO 5:**
+- Włączanie/wyłączanie, ręczne dozowanie na kanał
+- Program dawek na kanał (do 24 dawek dziennie), tryb interwałowy, włączanie programu
+- Prowadzona kalibracja, jeden kanał na raz
+- Suplement na kanał ze wspólnego katalogu, rozmiar pojemnika i pozostała objętość, pozostałe dni z alertem niskiego zapasu
+- Dawki i objętość podane dzisiaj
+- Sterowanie w sieci lokalnej (EVO 3 / EVO 5)
+
+[![Obejrzyj wideo](https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg)](https://www.youtube.com/watch?v=NVk8CmkF0Xc)
 
 **Instalacja:** Wyszukaj „Aqua Medic” w *Ustawienia > Marketplace*.
 
@@ -242,6 +254,8 @@ Integracja stojąca za kartą akwarium z ha-reef-card: Twoje zdjęcie, woda ośw
 | **ReefWave (RSWAVE25/45)** | ✅ | Animowany widok pompy, prędkość i kierunek, biblioteka fal, edytor harmonogramu w przedziałach czasu, grupy pomp |
 | **Aqua Medic EcoDrift / SmartDrift** | ✅ | Prędkość pompy na obrazie, usterki, pauza karmienia, edytor programu w przedziałach czasu |
 | **Aqua Medic DC Runner (return, skimmer)** | ✅ | Widok pompy powrotnej lub odpieniacza zgodnie z rolą w integracji, prędkość, usterki, edytor programu w przedziałach czasu |
+| **Aqua Medic Reefdoser EVO 3 / EVO 5** | ✅ | Ten sam widok co ReefDose: butelka suplementu i kolorowy wężyk na kanał, poziom i pozostałe dni, postęp dawki dziennej, dozowanie ręczne, edytor programu dawek, kalibracja, kolejka następnych dawek |
+| **Aqua Medic Reefdoser EVO 1** | 🧪 | Ten sam widok co ReefDose: butelka suplementu i kolorowy wężyk na kanał, poziom i pozostałe dni, postęp dawki dziennej, dozowanie ręczne, edytor programu dawek, kalibracja, kolejka następnych dawek |
 | **Energy Backup (reefbeatEnergyBackup)** | ✅ | Przepływy energii sieci, baterii i pomp, rysowane przez Power Flow Card Plus |
 | **VSON fish feeder (hacked, ESPHome)** | ✅ | Żywy obraz karmnika, sloty karmienia, ostrzeżenie o zapasie, nakarm teraz |
 | **Aquarium view (ha-reeftank-component)** | ✅ | Zdjęcie akwarium z urządzeniami i encjami na żywo, woda zabarwiona przez Twoje lampy, animowane ryby i koralowce, edytor sceny z siedmioma zakładkami |
@@ -288,9 +302,10 @@ Integracja stojąca za kartą akwarium z ha-reef-card: Twoje zdjęcie, woda ośw
 </tr>
 <tr>
 <td><a href="https://www.youtube.com/watch?v=9Gh4YE6Ck9g"><img src="https://img.youtube.com/vi/9Gh4YE6Ck9g/0.jpg" alt="Demo Aqua Medic" width="300"/></a><br/><em>Demo Aqua Medic</em></td>
-<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo widoku akwarium" width="300"/></a><br/><em>Demo widoku akwarium</em></td>
+<td><a href="https://www.youtube.com/watch?v=NVk8CmkF0Xc"><img src="https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg" alt="Demo Reefdoser EVO" width="300"/></a><br/><em>Demo Reefdoser EVO</em></td>
 </tr>
 <tr>
+<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo widoku akwarium" width="300"/></a><br/><em>Demo widoku akwarium</em></td>
 <td><a href="https://www.youtube.com/watch?v=MyXz5AVbtJI"><img src="https://img.youtube.com/vi/MyXz5AVbtJI/0.jpg" alt="Demo House View (widok 3D domu)" width="300"/></a><br/><em>Demo House View (widok 3D domu)</em></td>
 </tr>
 </table>

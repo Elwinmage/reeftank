@@ -108,6 +108,8 @@ Steuern Sie Ihre Aqua Medic Pumpen über Home Assistant mittels der Gizwits Clou
 | **EcoDrift / SmartDrift x.1 / x.3** (Strömungspumpe) | ✅ |
 | **DC Runner x.1 / x.2 / x.3** (Rückförderpumpe) | ✅ |
 | **DC Runner** (Abschäumerpumpe) | ✅ |
+| **Reefdoser EVO 3 / EVO 5** (Dosierpumpe) | ✅ |
+| **Reefdoser EVO 1** (Dosierpumpe) | 🧪 |
 
 <!-- generated:aqua-devices:end -->
 
@@ -124,6 +126,16 @@ Steuern Sie Ihre Aqua Medic Pumpen über Home Assistant mittels der Gizwits Clou
 - Durchflusssteuerung (30–100%)
 - Zeitfensterprogramm, bis zu 48 Zeitfenster
 - Diagnose-Fehlersensoren (Trockenlauf, blockierter Rotor, Spannung, Überstrom, Übertemperatur, UART)
+
+**Reefdoser EVO 1 / EVO 3 / EVO 5 Funktionen:**
+- Ein/Aus, manuelles Dosieren pro Kanal
+- Dosierprogramm pro Kanal (bis zu 24 Dosen pro Tag), Intervallmodus, Programm ein/aus
+- Geführte Kalibrierung, ein Kanal nach dem anderen
+- Supplement pro Kanal aus dem gemeinsamen Supplement-Katalog, Behältergröße und Restvolumen, verbleibende Tage mit Warnung bei niedrigem Vorrat
+- Heute abgegebene Dosen und Menge
+- Steuerung im lokalen Netzwerk (EVO 3 / EVO 5)
+
+[![Video ansehen](https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg)](https://www.youtube.com/watch?v=NVk8CmkF0Xc)
 
 **Installation:** Suchen Sie in *Einstellungen > Marketplace* nach „Aqua Medic“.
 
@@ -242,6 +254,8 @@ Die **Reef Card** für Home Assistant hilft Ihnen, Ihr Riffaquarium direkt vom D
 | **ReefWave (RSWAVE25/45)** | ✅ | Animierte Pumpenansicht, Geschwindigkeit und Richtung, Wellenbibliothek, Zeitplan-Editor mit Zeitfenstern, Pumpengruppen |
 | **Aqua Medic EcoDrift / SmartDrift** | ✅ | Pumpendrehzahl im Bild, Störungen, Fütterungspause, Zeitfenster-Programm-Editor |
 | **Aqua Medic DC Runner (return, skimmer)** | ✅ | Ansicht als Förder- oder Abschäumerpumpe je nach Rolle in der Integration, Drehzahl, Störungen, Zeitfenster-Programm-Editor |
+| **Aqua Medic Reefdoser EVO 3 / EVO 5** | ✅ | Gleiche Ansicht wie die ReefDose: Supplement-Flasche und farbiger Schlauch pro Kanal, Füllstand und verbleibende Tage, Fortschritt der Tagesdosis, manuelles Dosieren, Editor des Dosierprogramms, Kalibrierung, Warteschlange der nächsten Dosen |
+| **Aqua Medic Reefdoser EVO 1** | 🧪 | Gleiche Ansicht wie die ReefDose: Supplement-Flasche und farbiger Schlauch pro Kanal, Füllstand und verbleibende Tage, Fortschritt der Tagesdosis, manuelles Dosieren, Editor des Dosierprogramms, Kalibrierung, Warteschlange der nächsten Dosen |
 | **Energy Backup (reefbeatEnergyBackup)** | ✅ | Energieflüsse von Netz, Batterie und Pumpen, gezeichnet mit Power Flow Card Plus |
 | **VSON fish feeder (hacked, ESPHome)** | ✅ | Lebendiges Bild des Automaten, Fütterungsplätze, Vorratswarnung, Jetzt füttern |
 | **Aquarium view (ha-reeftank-component)** | ✅ | Das Foto Ihres Beckens mit Live-Geräten und -Entitäten, vom Licht Ihrer Lampen getöntes Wasser, animierte Fische und Korallen, Szeneneditor mit sieben Reitern |
@@ -288,9 +302,10 @@ Die **Reef Card** für Home Assistant hilft Ihnen, Ihr Riffaquarium direkt vom D
 </tr>
 <tr>
 <td><a href="https://www.youtube.com/watch?v=9Gh4YE6Ck9g"><img src="https://img.youtube.com/vi/9Gh4YE6Ck9g/0.jpg" alt="Aqua-Medic-Demo" width="300"/></a><br/><em>Aqua-Medic-Demo</em></td>
-<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Aquarienansicht-Demo" width="300"/></a><br/><em>Aquarienansicht-Demo</em></td>
+<td><a href="https://www.youtube.com/watch?v=NVk8CmkF0Xc"><img src="https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg" alt="Reefdoser-EVO-Demo" width="300"/></a><br/><em>Reefdoser-EVO-Demo</em></td>
 </tr>
 <tr>
+<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Aquarienansicht-Demo" width="300"/></a><br/><em>Aquarienansicht-Demo</em></td>
 <td><a href="https://www.youtube.com/watch?v=MyXz5AVbtJI"><img src="https://img.youtube.com/vi/MyXz5AVbtJI/0.jpg" alt="House-View-Demo (3D-Ansicht des Hauses)" width="300"/></a><br/><em>House-View-Demo (3D-Ansicht des Hauses)</em></td>
 </tr>
 </table>

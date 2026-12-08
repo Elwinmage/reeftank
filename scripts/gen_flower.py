@@ -112,8 +112,8 @@ FLOWER_TEXT: dict[str, dict[str, str]] = {
             "with no cloud."
         ),
         "ha-aquamedic-component": (
-            "Aqua Medic wavemakers, return and skimmer pumps in Home "
-            "Assistant, through the Gizwits cloud API."
+            "Aqua Medic wavemakers, return, skimmer and dosing pumps in "
+            "Home Assistant, through the Gizwits cloud API."
         ),
         "ha-vson-component": (
             "VSON automatic fish feeders in Home Assistant through the VSON "

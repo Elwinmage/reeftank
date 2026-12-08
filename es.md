@@ -108,6 +108,8 @@ Controla tus bombas Aqua Medic desde Home Assistant vía la API cloud Gizwits (m
 | **EcoDrift / SmartDrift x.1 / x.3** (de movimiento) | ✅ |
 | **DC Runner x.1 / x.2 / x.3** (bomba de retorno) | ✅ |
 | **DC Runner** (bomba de skimmer) | ✅ |
+| **Reefdoser EVO 3 / EVO 5** (bomba dosificadora) | ✅ |
+| **Reefdoser EVO 1** (bomba dosificadora) | 🧪 |
 
 <!-- generated:aqua-devices:end -->
 
@@ -124,6 +126,16 @@ Controla tus bombas Aqua Medic desde Home Assistant vía la API cloud Gizwits (m
 - Control de caudal (30–100%)
 - Programa por franjas, hasta 48 franjas
 - Sensores de fallo de diagnóstico (marcha en seco, rotor bloqueado, tensión, sobrecorriente, sobretemperatura, UART)
+
+**Funciones Reefdoser EVO 1 / EVO 3 / EVO 5:**
+- Encendido/apagado, dosificación manual por canal
+- Programa de dosis por canal (hasta 24 dosis al día), modo intervalo, activación del programa
+- Calibración guiada, un canal cada vez
+- Suplemento por canal desde el catálogo compartido, tamaño del envase y volumen restante, días restantes con alerta de stock bajo
+- Dosis y volumen dispensados hoy
+- Control en la red local (EVO 3 / EVO 5)
+
+[![Ver el video](https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg)](https://www.youtube.com/watch?v=NVk8CmkF0Xc)
 
 **Instalación:** Busque «Aqua Medic» en *Ajustes > Marketplace*.
 
@@ -242,6 +254,8 @@ La **Reef Card** para Home Assistant te ayuda a gestionar tu acuario de arrecife
 | **ReefWave (RSWAVE25/45)** | ✅ | Vista animada de la bomba, velocidad y dirección, biblioteca de olas, editor de programa por franjas, grupos de bombas |
 | **Aqua Medic EcoDrift / SmartDrift** | ✅ | Velocidad de la bomba en la imagen, fallos, pausa de alimentación, editor de programa por franjas |
 | **Aqua Medic DC Runner (return, skimmer)** | ✅ | Vista de bomba de retorno o de skimmer según el rol de la integración, velocidad, fallos, editor de programa por franjas |
+| **Aqua Medic Reefdoser EVO 3 / EVO 5** | ✅ | La misma vista que la ReefDose: botella de suplemento y tubo de color por canal, nivel y días restantes, progreso de la dosis diaria, dosificación manual, editor del programa de dosis, calibración, cola de próximas dosis |
+| **Aqua Medic Reefdoser EVO 1** | 🧪 | La misma vista que la ReefDose: botella de suplemento y tubo de color por canal, nivel y días restantes, progreso de la dosis diaria, dosificación manual, editor del programa de dosis, calibración, cola de próximas dosis |
 | **Energy Backup (reefbeatEnergyBackup)** | ✅ | Flujos de energía de la red, la batería y las bombas, dibujados con Power Flow Card Plus |
 | **VSON fish feeder (hacked, ESPHome)** | ✅ | Imagen viva del comedero, franjas de alimentación, aviso de reserva, alimentar ahora |
 | **Aquarium view (ha-reeftank-component)** | ✅ | La foto de su acuario con dispositivos y entidades en vivo, agua teñida por sus lámparas, peces y corales animados, editor de escena de siete pestañas |
@@ -288,9 +302,10 @@ La **Reef Card** para Home Assistant te ayuda a gestionar tu acuario de arrecife
 </tr>
 <tr>
 <td><a href="https://www.youtube.com/watch?v=9Gh4YE6Ck9g"><img src="https://img.youtube.com/vi/9Gh4YE6Ck9g/0.jpg" alt="Demo Aqua Medic" width="300"/></a><br/><em>Demo Aqua Medic</em></td>
-<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo vista de acuario" width="300"/></a><br/><em>Demo vista de acuario</em></td>
+<td><a href="https://www.youtube.com/watch?v=NVk8CmkF0Xc"><img src="https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg" alt="Demo Reefdoser EVO" width="300"/></a><br/><em>Demo Reefdoser EVO</em></td>
 </tr>
 <tr>
+<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo vista de acuario" width="300"/></a><br/><em>Demo vista de acuario</em></td>
 <td><a href="https://www.youtube.com/watch?v=MyXz5AVbtJI"><img src="https://img.youtube.com/vi/MyXz5AVbtJI/0.jpg" alt="Demo House View (vista 3D de la casa)" width="300"/></a><br/><em>Demo House View (vista 3D de la casa)</em></td>
 </tr>
 </table>

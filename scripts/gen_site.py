@@ -68,6 +68,8 @@ AQUA_DEVICES = [
     ("EcoDrift / SmartDrift x.1 / x.3", "wavemaker", OK),
     ("DC Runner x.1 / x.2 / x.3", "return", OK),
     ("DC Runner", "skimmer", OK),
+    ("Reefdoser EVO 3 / EVO 5", "doser", OK),
+    ("Reefdoser EVO 1", "doser", UNTESTED),
 ]
 
 # ha-vson-component (cloud). The hacked, local ESPHome feeder is listed in
@@ -104,6 +106,8 @@ CARD_DEVICES = [
     ("ReefWave (RSWAVE25/45)", OK, "wave"),
     ("Aqua Medic EcoDrift / SmartDrift", OK, "drift"),
     ("Aqua Medic DC Runner (return, skimmer)", OK, "runner"),
+    ("Aqua Medic Reefdoser EVO 3 / EVO 5", OK, "evo"),
+    ("Aqua Medic Reefdoser EVO 1", UNTESTED, "evo"),
     ("Energy Backup (reefbeatEnergyBackup)", OK, "backup"),
     ("VSON fish feeder (hacked, ESPHome)", OK, "feeder"),
     ("Aquarium view (ha-reeftank-component)", OK, "aquarium"),
@@ -136,6 +140,7 @@ T: dict[str, dict[str, str]] = {
         "wavemaker": "wavemaker",
         "return": "return pump",
         "skimmer": "skimmer pump",
+        "doser": "dosing pump",
         "vote": f"[Vote for priority]({VOTE})",
         "ask": "Ask for it",
         "maint_title": "Maintenance tracking for equipment Home Assistant cannot reach.",
@@ -188,6 +193,7 @@ T: dict[str, dict[str, str]] = {
         "wavemaker": "brassage",
         "return": "pompe de remontée",
         "skimmer": "pompe d'écumeur",
+        "doser": "pompe doseuse",
         "vote": f"[Voter pour la priorité]({VOTE})",
         "ask": "Demandez-le",
         "maint_title": "Suivi de maintenance pour le matériel que Home Assistant ne voit pas.",
@@ -241,6 +247,7 @@ T: dict[str, dict[str, str]] = {
         "wavemaker": "Strömungspumpe",
         "return": "Rückförderpumpe",
         "skimmer": "Abschäumerpumpe",
+        "doser": "Dosierpumpe",
         "vote": f"[Für Priorität abstimmen]({VOTE})",
         "ask": "Anfragen",
         "maint_title": "Wartungsverfolgung für Geräte, die Home Assistant nicht erreicht.",
@@ -294,6 +301,7 @@ T: dict[str, dict[str, str]] = {
         "wavemaker": "de movimiento",
         "return": "bomba de retorno",
         "skimmer": "bomba de skimmer",
+        "doser": "bomba dosificadora",
         "vote": f"[Votar por prioridad]({VOTE})",
         "ask": "Solicitarlo",
         "maint_title": "Seguimiento de mantenimiento para equipos que Home Assistant no alcanza.",
@@ -346,6 +354,7 @@ T: dict[str, dict[str, str]] = {
         "wavemaker": "di movimento",
         "return": "pompa di risalita",
         "skimmer": "pompa dello schiumatoio",
+        "doser": "pompa dosometrica",
         "vote": f"[Vota per la priorità]({VOTE})",
         "ask": "Richiedilo",
         "maint_title": "Tracciamento della manutenzione per le apparecchiature che Home Assistant non raggiunge.",
@@ -398,6 +407,7 @@ T: dict[str, dict[str, str]] = {
         "wavemaker": "cyrkulacyjna",
         "return": "pompa obiegowa",
         "skimmer": "pompa odpieniacza",
+        "doser": "pompa dozująca",
         "vote": f"[Zagłosuj na priorytet]({VOTE})",
         "ask": "Poproś o to",
         "maint_title": "Śledzenie konserwacji sprzętu, do którego Home Assistant nie ma dostępu.",
@@ -451,6 +461,7 @@ T: dict[str, dict[str, str]] = {
         "wavemaker": "de circulação",
         "return": "bomba de retorno",
         "skimmer": "bomba do escumador",
+        "doser": "bomba doseadora",
         "vote": f"[Votar na prioridade]({VOTE})",
         "ask": "Peça-o",
         "maint_title": "Acompanhamento de manutenção para equipamento que o Home Assistant não alcança.",
@@ -501,6 +512,7 @@ CARD_HIGHLIGHTS = {
         "wave": "Animated pump view, speed and direction, wave library, schedule editor with time slots, pump groups",
         "drift": "Pump speed on the picture, faults, feed pause, time-slot program editor",
         "runner": "Return or skimmer pump view following the integration's role, speed, faults, time-slot program editor",
+        "evo": "Same view as the ReefDose: supplement bottle and coloured tube per channel, level and days left, daily dose progress, manual run, dose table editor, calibration, upcoming dose queue",
         "backup": "Power flows of the mains, the battery and the pumps, drawn with Power Flow Card Plus",
         "feeder": "Live picture of the feeder, feeding slots, reserve warning, feed now",
         "aquarium": "Your tank photo with live devices and entities, water tinted by your lamps, animated fish and corals, seven-tab scene editor",
@@ -517,6 +529,7 @@ CARD_HIGHLIGHTS = {
         "wave": "Vue animée de la pompe, vitesse et direction, librairie de vagues, éditeur de programme par créneaux, groupes de pompes",
         "drift": "Vitesse de la pompe sur l'image, défauts, pause nourrissage, éditeur de programme par créneaux",
         "runner": "Vue pompe de remontée ou d'écumeur selon le rôle de l'intégration, vitesse, défauts, éditeur de programme par créneaux",
+        "evo": "Même vue que la ReefDose : flacon de supplément et tuyau coloré par canal, niveau et jours restants, progression de la dose du jour, dosage manuel, éditeur du programme de doses, calibration, file des prochaines doses",
         "backup": "Flux d'énergie du secteur, de la batterie et des pompes, dessinés avec Power Flow Card Plus",
         "feeder": "Image vivante du distributeur, créneaux de nourrissage, alerte de réserve, nourrir maintenant",
         "aquarium": "La photo de votre bac avec appareils et entités en direct, l'eau teintée par vos lampes, poissons et coraux animés, éditeur de scène en sept onglets",
@@ -533,6 +546,7 @@ CARD_HIGHLIGHTS = {
         "wave": "Animierte Pumpenansicht, Geschwindigkeit und Richtung, Wellenbibliothek, Zeitplan-Editor mit Zeitfenstern, Pumpengruppen",
         "drift": "Pumpendrehzahl im Bild, Störungen, Fütterungspause, Zeitfenster-Programm-Editor",
         "runner": "Ansicht als Förder- oder Abschäumerpumpe je nach Rolle in der Integration, Drehzahl, Störungen, Zeitfenster-Programm-Editor",
+        "evo": "Gleiche Ansicht wie die ReefDose: Supplement-Flasche und farbiger Schlauch pro Kanal, Füllstand und verbleibende Tage, Fortschritt der Tagesdosis, manuelles Dosieren, Editor des Dosierprogramms, Kalibrierung, Warteschlange der nächsten Dosen",
         "backup": "Energieflüsse von Netz, Batterie und Pumpen, gezeichnet mit Power Flow Card Plus",
         "feeder": "Lebendiges Bild des Automaten, Fütterungsplätze, Vorratswarnung, Jetzt füttern",
         "aquarium": "Das Foto Ihres Beckens mit Live-Geräten und -Entitäten, vom Licht Ihrer Lampen getöntes Wasser, animierte Fische und Korallen, Szeneneditor mit sieben Reitern",
@@ -549,6 +563,7 @@ CARD_HIGHLIGHTS = {
         "wave": "Vista animada de la bomba, velocidad y dirección, biblioteca de olas, editor de programa por franjas, grupos de bombas",
         "drift": "Velocidad de la bomba en la imagen, fallos, pausa de alimentación, editor de programa por franjas",
         "runner": "Vista de bomba de retorno o de skimmer según el rol de la integración, velocidad, fallos, editor de programa por franjas",
+        "evo": "La misma vista que la ReefDose: botella de suplemento y tubo de color por canal, nivel y días restantes, progreso de la dosis diaria, dosificación manual, editor del programa de dosis, calibración, cola de próximas dosis",
         "backup": "Flujos de energía de la red, la batería y las bombas, dibujados con Power Flow Card Plus",
         "feeder": "Imagen viva del comedero, franjas de alimentación, aviso de reserva, alimentar ahora",
         "aquarium": "La foto de su acuario con dispositivos y entidades en vivo, agua teñida por sus lámparas, peces y corales animados, editor de escena de siete pestañas",
@@ -565,6 +580,7 @@ CARD_HIGHLIGHTS = {
         "wave": "Vista animata della pompa, velocità e direzione, libreria delle onde, editor del programma a fasce orarie, gruppi di pompe",
         "drift": "Velocità della pompa sull'immagine, guasti, pausa alimentazione, editor del programma a fasce orarie",
         "runner": "Vista pompa di risalita o dello schiumatoio secondo il ruolo nell'integrazione, velocità, guasti, editor del programma a fasce orarie",
+        "evo": "La stessa vista della ReefDose: flacone di integratore e tubo colorato per canale, livello e giorni rimanenti, avanzamento della dose giornaliera, dosaggio manuale, editor del programma di dosaggio, calibrazione, coda delle prossime dosi",
         "backup": "Flussi di energia di rete, batteria e pompe, disegnati con Power Flow Card Plus",
         "feeder": "Immagine viva della mangiatoia, fasce di alimentazione, avviso riserva, alimenta ora",
         "aquarium": "La foto della tua vasca con dispositivi ed entità in tempo reale, acqua tinta dalle tue lampade, pesci e coralli animati, editor di scena a sette schede",
@@ -581,6 +597,7 @@ CARD_HIGHLIGHTS = {
         "wave": "Animowany widok pompy, prędkość i kierunek, biblioteka fal, edytor harmonogramu w przedziałach czasu, grupy pomp",
         "drift": "Prędkość pompy na obrazie, usterki, pauza karmienia, edytor programu w przedziałach czasu",
         "runner": "Widok pompy powrotnej lub odpieniacza zgodnie z rolą w integracji, prędkość, usterki, edytor programu w przedziałach czasu",
+        "evo": "Ten sam widok co ReefDose: butelka suplementu i kolorowy wężyk na kanał, poziom i pozostałe dni, postęp dawki dziennej, dozowanie ręczne, edytor programu dawek, kalibracja, kolejka następnych dawek",
         "backup": "Przepływy energii sieci, baterii i pomp, rysowane przez Power Flow Card Plus",
         "feeder": "Żywy obraz karmnika, sloty karmienia, ostrzeżenie o zapasie, nakarm teraz",
         "aquarium": "Zdjęcie akwarium z urządzeniami i encjami na żywo, woda zabarwiona przez Twoje lampy, animowane ryby i koralowce, edytor sceny z siedmioma zakładkami",
@@ -597,6 +614,7 @@ CARD_HIGHLIGHTS = {
         "wave": "Vista animada da bomba, velocidade e direção, biblioteca de ondas, editor de programa por faixas horárias, grupos de bombas",
         "drift": "Velocidade da bomba na imagem, falhas, pausa de alimentação, editor de programa por faixas horárias",
         "runner": "Vista de bomba de retorno ou de escumador segundo o papel na integração, velocidade, falhas, editor de programa por faixas horárias",
+        "evo": "A mesma vista da ReefDose: frasco de suplemento e tubo colorido por canal, nível e dias restantes, progresso da dose diária, doseamento manual, editor do programa de doses, calibração, fila das próximas doses",
         "backup": "Fluxos de energia da rede, da bateria e das bombas, desenhados com Power Flow Card Plus",
         "feeder": "Imagem viva do alimentador, períodos de alimentação, aviso de reserva, alimentar agora",
         "aquarium": "A foto do seu aquário com dispositivos e entidades em direto, água tingida pelas suas lâmpadas, peixes e corais animados, editor de cena com sete separadores",
@@ -618,6 +636,7 @@ CARD_VIDEOS = [
     ("pA49z8QjTN4", "demo_led"),
     ("sYVeE0zV3eo", "demo_wave"),
     ("9Gh4YE6Ck9g", "demo_aquamedic"),
+    ("NVk8CmkF0Xc", "demo_evo"),
     ("ZtYobmQZf9k", "demo_aquarium"),
     # House View (ha-house-view-component), where an aquarium shows on its tank
     ("MyXz5AVbtJI", "demo_house"),
@@ -627,6 +646,8 @@ CARD_VIDEOS = [
 # at the top of doc/en/<slug>.md and doc/<lang>/<slug>.<lang>.md in
 # ha-reef-card is rewritten with the id above, so publishing a video is one
 # edit here. A None id leaves the pages alone (their VIDEO_ID placeholder).
+# A page showing several videos names which one, counted from 0 in page
+# order, as (slug, index); a bare slug is its first video.
 CARD_VIDEO_PAGES = {
     "demo_dose": ["reefdose"],
     "demo_mat": ["reefmat"],
@@ -637,6 +658,7 @@ CARD_VIDEO_PAGES = {
     "demo_led": ["reefled"],
     "demo_wave": ["reefwave"],
     "demo_aquamedic": ["aquamedic"],
+    "demo_evo": [("aquamedic", 1)],
     "demo_aquarium": ["aquarium"],
 }
 
@@ -655,7 +677,7 @@ README_VIDEOS = {
         "demo_led",
         "demo_wave",
     ],
-    "ha-aquamedic-component": ["demo_aquamedic"],
+    "ha-aquamedic-component": ["demo_aquamedic", "demo_evo"],
 }
 
 # Title of the README gallery, per language.
@@ -687,6 +709,7 @@ VIDEO_LABELS = {
         "demo_led": "ReefLed demo",
         "demo_wave": "ReefWave demo",
         "demo_aquamedic": "Aqua Medic demo",
+        "demo_evo": "Reefdoser EVO demo",
         "demo_aquarium": "Aquarium view demo",
         "demo_house": "House View demo (3D view of the house)",
     },
@@ -700,6 +723,7 @@ VIDEO_LABELS = {
         "demo_led": "Démo ReefLed",
         "demo_wave": "Démo ReefWave",
         "demo_aquamedic": "Démo Aqua Medic",
+        "demo_evo": "Démo Reefdoser EVO",
         "demo_aquarium": "Démo vue aquarium",
         "demo_house": "Démo House View (vue 3D de la maison)",
     },
@@ -713,6 +737,7 @@ VIDEO_LABELS = {
         "demo_led": "ReefLed-Demo",
         "demo_wave": "ReefWave-Demo",
         "demo_aquamedic": "Aqua-Medic-Demo",
+        "demo_evo": "Reefdoser-EVO-Demo",
         "demo_aquarium": "Aquarienansicht-Demo",
         "demo_house": "House-View-Demo (3D-Ansicht des Hauses)",
     },
@@ -726,6 +751,7 @@ VIDEO_LABELS = {
         "demo_led": "Demo ReefLed",
         "demo_wave": "Demo ReefWave",
         "demo_aquamedic": "Demo Aqua Medic",
+        "demo_evo": "Demo Reefdoser EVO",
         "demo_aquarium": "Demo vista de acuario",
         "demo_house": "Demo House View (vista 3D de la casa)",
     },
@@ -739,6 +765,7 @@ VIDEO_LABELS = {
         "demo_led": "Demo ReefLed",
         "demo_wave": "Demo ReefWave",
         "demo_aquamedic": "Demo Aqua Medic",
+        "demo_evo": "Demo Reefdoser EVO",
         "demo_aquarium": "Demo vista acquario",
         "demo_house": "Demo House View (vista 3D della casa)",
     },
@@ -752,6 +779,7 @@ VIDEO_LABELS = {
         "demo_led": "ReefLed-demo",
         "demo_wave": "ReefWave-demo",
         "demo_aquamedic": "Aqua Medic-demo",
+        "demo_evo": "Reefdoser EVO-demo",
         "demo_aquarium": "Demo van de aquariumweergave",
         "demo_house": "House View-demo (3D-weergave van het huis)",
     },
@@ -765,6 +793,7 @@ VIDEO_LABELS = {
         "demo_led": "Demo ReefLed",
         "demo_wave": "Demo ReefWave",
         "demo_aquamedic": "Demo Aqua Medic",
+        "demo_evo": "Demo Reefdoser EVO",
         "demo_aquarium": "Demo widoku akwarium",
         "demo_house": "Demo House View (widok 3D domu)",
     },
@@ -778,6 +807,7 @@ VIDEO_LABELS = {
         "demo_led": "Demo ReefLed",
         "demo_wave": "Demo ReefWave",
         "demo_aquamedic": "Demo Aqua Medic",
+        "demo_evo": "Demo Reefdoser EVO",
         "demo_aquarium": "Demo vista de aquário",
         "demo_house": "Demo House View (vista 3D da casa)",
     },
@@ -1412,6 +1442,21 @@ def apply(lang: str) -> None:
     print("updated", path)
 
 
+def _set_video(text: str, index: int, vid: str) -> str:
+    """Put *vid* into the video link number *index* of *text*, if present.
+
+    Only that link changes, so a page showing several videos keeps the
+    others.
+    """
+    links = list(_VIDEO_LINK.finditer(text))
+    if index >= len(links):
+        return text
+    m = links[index]
+    return (
+        text[: m.start()] + f"{m.group(1)}{vid}{m.group(2)}{vid}" + text[m.end() :]
+    )
+
+
 def card_video_pages(card: Path = Path("ha-reef-card")) -> None:
     """Put the published video ids into the card documentation pages.
 
@@ -1424,16 +1469,15 @@ def card_video_pages(card: Path = Path("ha-reef-card")) -> None:
     for vid, key in CARD_VIDEOS:
         if vid is None:
             continue
-        for slug in CARD_VIDEO_PAGES.get(key, []):
+        for entry in CARD_VIDEO_PAGES.get(key, []):
+            slug, index = entry if isinstance(entry, tuple) else (entry, 0)
             pages = [card / "doc" / "en" / f"{slug}.md"]
             pages += sorted((card / "doc").glob(f"*/{slug}.*.md"))
             for page in pages:
                 if not page.is_file():
                     continue
                 text = page.read_text(encoding="utf-8")
-                new = _VIDEO_LINK.sub(
-                    lambda m: f"{m.group(1)}{vid}{m.group(2)}{vid}", text
-                )
+                new = _set_video(text, index, vid)
                 if new != text:
                     page.write_text(new, encoding="utf-8")
                     print("updated", page)

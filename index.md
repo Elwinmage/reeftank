@@ -42,7 +42,7 @@ Welcome to the documentation of my reef tank projects.
   <a class="eco-petal" href="https://github.com/Elwinmage/ha-aquamedic-component" data-repo="ha-aquamedic-component" data-links="ha-reef-blueprints ha-reef-card" style="--a:80deg;--x:85.45%;--y:43.75%;--c:#1e6bb8">
     <img src="{{ '/assets/flower/ha-aquamedic-component.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
     <span class="eco-name">Aqua Medic</span>
-    <span class="eco-text"><strong>ha-aquamedic-component</strong><span>Aqua Medic wavemakers, return and skimmer pumps in Home Assistant, through the Gizwits cloud API.</span></span>
+    <span class="eco-text"><strong>ha-aquamedic-component</strong><span>Aqua Medic wavemakers, return, skimmer and dosing pumps in Home Assistant, through the Gizwits cloud API.</span></span>
   </a>
   <a class="eco-petal" href="https://github.com/Elwinmage/ha-vson-component" data-repo="ha-vson-component" data-links="ha-reef-blueprints ha-reef-card" style="--a:120deg;--x:81.18%;--y:68.00%;--c:#1e6bb8">
     <img src="{{ '/assets/flower/ha-vson-component.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
@@ -166,6 +166,8 @@ Control your Aqua Medic pumps from Home Assistant via the Gizwits cloud API (sam
 | **EcoDrift / SmartDrift x.1 / x.3** (wavemaker) | ✅ |
 | **DC Runner x.1 / x.2 / x.3** (return pump) | ✅ |
 | **DC Runner** (skimmer pump) | ✅ |
+| **Reefdoser EVO 3 / EVO 5** (dosing pump) | ✅ |
+| **Reefdoser EVO 1** (dosing pump) | 🧪 |
 
 <!-- generated:aqua-devices:end -->
 
@@ -182,6 +184,16 @@ Control your Aqua Medic pumps from Home Assistant via the Gizwits cloud API (sam
 - Flow rate control (30–100%)
 - Time-slot program, up to 48 slots
 - Diagnostic fault sensors (dry run, locked rotor, voltage, overcurrent, overtemperature, UART)
+
+**Reefdoser EVO 1 / EVO 3 / EVO 5 features:**
+- Power on/off, manual run per channel
+- Dose program per channel (up to 24 doses a day), interval mode, schedule on/off
+- Guided calibration, one channel at a time
+- Supplement per channel from the shared supplement catalog, container size and remaining volume, days left with a low-stock alert
+- Doses and volume dispensed today
+- Local network control (EVO 3 / EVO 5)
+
+[![Watch the video](https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg)](https://www.youtube.com/watch?v=NVk8CmkF0Xc)
 
 **Installation:** Search for "Aqua Medic" in *Settings > Marketplace*.
 
@@ -300,6 +312,8 @@ The **Reef Card** for Home Assistant helps you manage your reef aquarium directl
 | **ReefWave (RSWAVE25/45)** | ✅ | Animated pump view, speed and direction, wave library, schedule editor with time slots, pump groups |
 | **Aqua Medic EcoDrift / SmartDrift** | ✅ | Pump speed on the picture, faults, feed pause, time-slot program editor |
 | **Aqua Medic DC Runner (return, skimmer)** | ✅ | Return or skimmer pump view following the integration's role, speed, faults, time-slot program editor |
+| **Aqua Medic Reefdoser EVO 3 / EVO 5** | ✅ | Same view as the ReefDose: supplement bottle and coloured tube per channel, level and days left, daily dose progress, manual run, dose table editor, calibration, upcoming dose queue |
+| **Aqua Medic Reefdoser EVO 1** | 🧪 | Same view as the ReefDose: supplement bottle and coloured tube per channel, level and days left, daily dose progress, manual run, dose table editor, calibration, upcoming dose queue |
 | **Energy Backup (reefbeatEnergyBackup)** | ✅ | Power flows of the mains, the battery and the pumps, drawn with Power Flow Card Plus |
 | **VSON fish feeder (hacked, ESPHome)** | ✅ | Live picture of the feeder, feeding slots, reserve warning, feed now |
 | **Aquarium view (ha-reeftank-component)** | ✅ | Your tank photo with live devices and entities, water tinted by your lamps, animated fish and corals, seven-tab scene editor |
@@ -346,9 +360,10 @@ The **Reef Card** for Home Assistant helps you manage your reef aquarium directl
 </tr>
 <tr>
 <td><a href="https://www.youtube.com/watch?v=9Gh4YE6Ck9g"><img src="https://img.youtube.com/vi/9Gh4YE6Ck9g/0.jpg" alt="Aqua Medic demo" width="300"/></a><br/><em>Aqua Medic demo</em></td>
-<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Aquarium view demo" width="300"/></a><br/><em>Aquarium view demo</em></td>
+<td><a href="https://www.youtube.com/watch?v=NVk8CmkF0Xc"><img src="https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg" alt="Reefdoser EVO demo" width="300"/></a><br/><em>Reefdoser EVO demo</em></td>
 </tr>
 <tr>
+<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Aquarium view demo" width="300"/></a><br/><em>Aquarium view demo</em></td>
 <td><a href="https://www.youtube.com/watch?v=MyXz5AVbtJI"><img src="https://img.youtube.com/vi/MyXz5AVbtJI/0.jpg" alt="House View demo (3D view of the house)" width="300"/></a><br/><em>House View demo (3D view of the house)</em></td>
 </tr>
 </table>

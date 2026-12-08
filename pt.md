@@ -107,6 +107,8 @@ Controle suas bombas Aqua Medic a partir do Home Assistant via API cloud Gizwits
 | **EcoDrift / SmartDrift x.1 / x.3** (de circulação) | ✅ |
 | **DC Runner x.1 / x.2 / x.3** (bomba de retorno) | ✅ |
 | **DC Runner** (bomba do escumador) | ✅ |
+| **Reefdoser EVO 3 / EVO 5** (bomba doseadora) | ✅ |
+| **Reefdoser EVO 1** (bomba doseadora) | 🧪 |
 
 <!-- generated:aqua-devices:end -->
 
@@ -123,6 +125,16 @@ Controle suas bombas Aqua Medic a partir do Home Assistant via API cloud Gizwits
 - Controle de caudal (30–100%)
 - Programa por períodos, até 48 períodos
 - Sensores de falha de diagnóstico (funcionamento a seco, rotor bloqueado, tensão, sobrecorrente, sobretemperatura, UART)
+
+**Funcionalidades Reefdoser EVO 1 / EVO 3 / EVO 5:**
+- Ligar/desligar, doseamento manual por canal
+- Programa de doses por canal (até 24 doses por dia), modo intervalo, ativação do programa
+- Calibração guiada, um canal de cada vez
+- Suplemento por canal a partir do catálogo partilhado, tamanho do frasco e volume restante, dias restantes com alerta de stock baixo
+- Doses e volume distribuídos hoje
+- Controlo na rede local (EVO 3 / EVO 5)
+
+[![Assistir ao vídeo](https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg)](https://www.youtube.com/watch?v=NVk8CmkF0Xc)
 
 **Instalação:** Pesquise «Aqua Medic» em *Definições > Marketplace*.
 
@@ -241,6 +253,8 @@ O **Reef Card** para Home Assistant ajuda-o a gerir o seu aquário de recife dir
 | **ReefWave (RSWAVE25/45)** | ✅ | Vista animada da bomba, velocidade e direção, biblioteca de ondas, editor de programa por faixas horárias, grupos de bombas |
 | **Aqua Medic EcoDrift / SmartDrift** | ✅ | Velocidade da bomba na imagem, falhas, pausa de alimentação, editor de programa por faixas horárias |
 | **Aqua Medic DC Runner (return, skimmer)** | ✅ | Vista de bomba de retorno ou de escumador segundo o papel na integração, velocidade, falhas, editor de programa por faixas horárias |
+| **Aqua Medic Reefdoser EVO 3 / EVO 5** | ✅ | A mesma vista da ReefDose: frasco de suplemento e tubo colorido por canal, nível e dias restantes, progresso da dose diária, doseamento manual, editor do programa de doses, calibração, fila das próximas doses |
+| **Aqua Medic Reefdoser EVO 1** | 🧪 | A mesma vista da ReefDose: frasco de suplemento e tubo colorido por canal, nível e dias restantes, progresso da dose diária, doseamento manual, editor do programa de doses, calibração, fila das próximas doses |
 | **Energy Backup (reefbeatEnergyBackup)** | ✅ | Fluxos de energia da rede, da bateria e das bombas, desenhados com Power Flow Card Plus |
 | **VSON fish feeder (hacked, ESPHome)** | ✅ | Imagem viva do alimentador, períodos de alimentação, aviso de reserva, alimentar agora |
 | **Aquarium view (ha-reeftank-component)** | ✅ | A foto do seu aquário com dispositivos e entidades em direto, água tingida pelas suas lâmpadas, peixes e corais animados, editor de cena com sete separadores |
@@ -287,9 +301,10 @@ O **Reef Card** para Home Assistant ajuda-o a gerir o seu aquário de recife dir
 </tr>
 <tr>
 <td><a href="https://www.youtube.com/watch?v=9Gh4YE6Ck9g"><img src="https://img.youtube.com/vi/9Gh4YE6Ck9g/0.jpg" alt="Demo Aqua Medic" width="300"/></a><br/><em>Demo Aqua Medic</em></td>
-<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo vista de aquário" width="300"/></a><br/><em>Demo vista de aquário</em></td>
+<td><a href="https://www.youtube.com/watch?v=NVk8CmkF0Xc"><img src="https://img.youtube.com/vi/NVk8CmkF0Xc/0.jpg" alt="Demo Reefdoser EVO" width="300"/></a><br/><em>Demo Reefdoser EVO</em></td>
 </tr>
 <tr>
+<td><a href="https://www.youtube.com/watch?v=ZtYobmQZf9k"><img src="https://img.youtube.com/vi/ZtYobmQZf9k/0.jpg" alt="Demo vista de aquário" width="300"/></a><br/><em>Demo vista de aquário</em></td>
 <td><a href="https://www.youtube.com/watch?v=MyXz5AVbtJI"><img src="https://img.youtube.com/vi/MyXz5AVbtJI/0.jpg" alt="Demo House View (vista 3D da casa)" width="300"/></a><br/><em>Demo House View (vista 3D da casa)</em></td>
 </tr>
 </table>
