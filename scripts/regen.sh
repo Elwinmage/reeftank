@@ -43,6 +43,7 @@ REPOS=(
   ha-reeftank-component
   reeftank-catalog
   reefbeatEnergyBackup
+  reef-colorimeter
   reeftank
 )
 
@@ -92,7 +93,7 @@ python3 reeftank/scripts/gen_flower.py
 step "Documentation site (7 pages) and card video links"
 python3 reeftank/scripts/gen_site.py
 
-step "Related projects block (9 repositories)"
+step "Related projects block (10 repositories)"
 python3 reeftank/scripts/gen_ecosystem.py
 
 # ---------------------------------------------------------------------------

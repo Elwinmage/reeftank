@@ -375,6 +375,23 @@ Vi avvisa sul telefono delle manutenzioni scadute, trovate tramite l'attributo c
 
 ---
 
+<!-- generated:colorimeter:start -->
+
+#### 🧪 [reef-colorimeter](https://github.com/Elwinmage/reef-colorimeter)
+
+**Legge i vostri test dell'acqua al posto dell'occhio.**
+
+[![GH-release](https://img.shields.io/github/v/release/Elwinmage/reef-colorimeter.svg?style=flat-square)](https://github.com/Elwinmage/reef-colorimeter/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+Una camera stampata in 3D e una scheda ESP32-S3 con fotocamera: la provetta viene letta sotto una luce sempre uguale di fronte alla scala dei colori del suo kit, fotografata una volta. Timer di reazione, riconoscimento del test dal colore, da solo (schermo e pulsanti), dalla sua pagina o da Home Assistant. Ogni valore viene registrato in ha-reeftank-component e torna con la sua tendenza e la dose che una ReefDose (redsea) o una Reefdoser EVO (aquamedic) in dosaggio assistito ne ricava: sì la imposta sulla pompa, no la lascia in sospeso.
+
+**Installazione:** pezzi stampati, poi un'immagine pronta programmata dal browser (ESPHome); la guida, in otto lingue, è nel repository.
+
+<!-- generated:colorimeter:end -->
+
+---
+
 ## 📐 Modelli 3D
 
 ### ReefRun DC Skimmer
@@ -459,7 +476,7 @@ Un sistema di contenimento per i kit di test dell'acqua marina Red Sea.
 
 ## 💬 Contatti e supporto
 
-- **Domande e richieste di funzionalità:** aprite una discussione sul progetto interessato — [ha-reefbeat-component](https://github.com/Elwinmage/ha-reefbeat-component/discussions) · [ha-aquamedic-component](https://github.com/Elwinmage/ha-aquamedic-component/discussions) · [ha-reef-card](https://github.com/Elwinmage/ha-reef-card/discussions) · [ha-reef-maintenance-component](https://github.com/Elwinmage/ha-reef-maintenance-component/issues) · [ha-reeftank-component](https://github.com/Elwinmage/ha-reeftank-component/issues) · [reeftank-catalog](https://github.com/Elwinmage/reeftank-catalog/issues) · [reefbeatEnergyBackup](https://github.com/Elwinmage/reefbeatEnergyBackup/issues) · [ha-reef-blueprints](https://github.com/Elwinmage/ha-reef-blueprints/issues)
+- **Domande e richieste di funzionalità:** aprite una discussione sul progetto interessato — [ha-reefbeat-component](https://github.com/Elwinmage/ha-reefbeat-component/discussions) · [ha-aquamedic-component](https://github.com/Elwinmage/ha-aquamedic-component/discussions) · [ha-reef-card](https://github.com/Elwinmage/ha-reef-card/discussions) · [ha-reef-maintenance-component](https://github.com/Elwinmage/ha-reef-maintenance-component/issues) · [ha-reeftank-component](https://github.com/Elwinmage/ha-reeftank-component/issues) · [reeftank-catalog](https://github.com/Elwinmage/reeftank-catalog/issues) · [reefbeatEnergyBackup](https://github.com/Elwinmage/reefbeatEnergyBackup/issues) · [ha-reef-blueprints](https://github.com/Elwinmage/ha-reef-blueprints/issues) · [reef-colorimeter](https://github.com/Elwinmage/reef-colorimeter/issues)
 - **Segnalazione bug:** aprite una issue sullo stesso progetto, con i dettagli.
 - **Sostieni il progetto:** [![BuyMeCoffee](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg?style=flat-square)](https://paypal.me/Elwinmage)
 

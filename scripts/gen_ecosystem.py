@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the shared "Related projects" block in every README, every language.
 
-One source, every README of the nine repositories (72 files). Blocks are delimited by ecosystem:start/end markers
+One source, every README of the ten repositories (80 files). Blocks are delimited by ecosystem:start/end markers
 so re-running updates them in place -- same convention as the
 maintenance-section markers already used in ha-aquamedic-component.
 
@@ -64,6 +64,7 @@ REPOS = [
     # integrations above", the device ones.
     "ha-reeftank-component",
     "reeftank-catalog",
+    "reef-colorimeter",
     "ha-reef-blueprints",
     "reefbeatEnergyBackup",
 ]
@@ -78,6 +79,7 @@ EMOJI = {
     "reeftank-catalog": "🐡",
     "ha-reef-blueprints": "🐬",
     "reefbeatEnergyBackup": "⚡",
+    "reef-colorimeter": "🧪",
 }
 
 # --------------------------------------------------------------------------
@@ -151,6 +153,10 @@ T: dict[str, dict[str, str]] = {
         "w_integrations": "all four integrations",
         "w_card": "ha-reef-card",
         "w_alone": "standalone, or alongside ha-reefbeat-component and ha-reef-card",
+        "d_reef-colorimeter": (
+            'A 3D-printed chamber and an ESP32-S3 camera that read colorimetric water tests (nitrate, nitrite, iodine...) in place of the eye, on its own or from Home Assistant. Values recorded in ha-reeftank-component, with their trend and the dose a ReefDose or Reefdoser EVO in assisted dosing proposes from them, applied after your yes.'
+        ),
+        "w_colorimeter": 'ha-reeftank-component, and ha-reefbeat-component or ha-aquamedic-component for assisted dosing',
     },
     "fr": {
         "title": "Projets liés",
@@ -218,6 +224,10 @@ T: dict[str, dict[str, str]] = {
         "w_integrations": "les quatre intégrations",
         "w_card": "ha-reef-card",
         "w_alone": "seul, ou avec ha-reefbeat-component et ha-reef-card",
+        "d_reef-colorimeter": (
+            "Une chambre imprimée en 3D et une caméra ESP32-S3 qui lisent à la place de l'œil les tests d'eau colorimétriques (nitrate, nitrite, iode…), seules ou depuis Home Assistant. Valeurs enregistrées dans ha-reeftank-component, avec leur tendance et la dose qu'une ReefDose ou une Reefdoser EVO en dosage assisté en déduit, appliquée après votre accord."
+        ),
+        "w_colorimeter": 'ha-reeftank-component, et ha-reefbeat-component ou ha-aquamedic-component pour le dosage assisté',
     },
     "de": {
         "title": "Verwandte Projekte",
@@ -288,6 +298,10 @@ T: dict[str, dict[str, str]] = {
         "w_alone": (
             "eigenständig oder zusammen mit ha-reefbeat-component und ha-reef-card"
         ),
+        "d_reef-colorimeter": (
+            'Eine 3D-gedruckte Kammer und eine ESP32-S3-Kamera, die kolorimetrische Wassertests (Nitrat, Nitrit, Iod…) anstelle des Auges lesen, allein oder aus Home Assistant. Die Werte werden in ha-reeftank-component gespeichert, mit ihrer Tendenz und der Dosis, die eine ReefDose oder ein Reefdoser EVO in assistierter Dosierung daraus vorschlägt, angewendet nach Ihrem Ja.'
+        ),
+        "w_colorimeter": 'ha-reeftank-component, und ha-reefbeat-component oder ha-aquamedic-component für die assistierte Dosierung',
     },
     "es": {
         "title": "Proyectos relacionados",
@@ -355,6 +369,10 @@ T: dict[str, dict[str, str]] = {
         "w_integrations": "las cuatro integraciones",
         "w_card": "ha-reef-card",
         "w_alone": "por su cuenta, o junto a ha-reefbeat-component y ha-reef-card",
+        "d_reef-colorimeter": (
+            'Una cámara impresa en 3D y una cámara ESP32-S3 que leen en lugar del ojo los tests colorimétricos del agua (nitrato, nitrito, yodo…), solas o desde Home Assistant. Valores registrados en ha-reeftank-component, con su tendencia y la dosis que una ReefDose o una Reefdoser EVO en dosificación asistida propone a partir de ellos, aplicada tras su sí.'
+        ),
+        "w_colorimeter": 'ha-reeftank-component, y ha-reefbeat-component o ha-aquamedic-component para la dosificación asistida',
     },
     "it": {
         "title": "Progetti correlati",
@@ -424,6 +442,10 @@ T: dict[str, dict[str, str]] = {
         "w_integrations": "tutte e quattro le integrazioni",
         "w_card": "ha-reef-card",
         "w_alone": "da solo, o insieme a ha-reefbeat-component e ha-reef-card",
+        "d_reef-colorimeter": (
+            "Una camera stampata in 3D e una fotocamera ESP32-S3 che leggono al posto dell'occhio i test colorimetrici dell'acqua (nitrato, nitrito, iodio…), da sole o da Home Assistant. Valori registrati in ha-reeftank-component, con la loro tendenza e la dose che una ReefDose o una Reefdoser EVO in dosaggio assistito ne ricava, applicata dopo il vostro sì."
+        ),
+        "w_colorimeter": 'ha-reeftank-component, e ha-reefbeat-component o ha-aquamedic-component per il dosaggio assistito',
     },
     "nl": {
         "title": "Verwante projecten",
@@ -493,6 +515,10 @@ T: dict[str, dict[str, str]] = {
         "w_integrations": "alle vier de integraties",
         "w_card": "ha-reef-card",
         "w_alone": "zelfstandig, of samen met ha-reefbeat-component en ha-reef-card",
+        "d_reef-colorimeter": (
+            'Een 3D-geprinte kamer en een ESP32-S3-camera die colorimetrische watertests (nitraat, nitriet, jodium…) lezen in plaats van het oog, zelfstandig of vanuit Home Assistant. Waarden vastgelegd in ha-reeftank-component, met hun trend en de dosis die een ReefDose of Reefdoser EVO in geassisteerd doseren ervan voorstelt, toegepast na uw ja.'
+        ),
+        "w_colorimeter": 'ha-reeftank-component, en ha-reefbeat-component of ha-aquamedic-component voor geassisteerd doseren',
     },
     "pl": {
         "title": "Powiązane projekty",
@@ -560,6 +586,10 @@ T: dict[str, dict[str, str]] = {
         "w_integrations": "wszystkie cztery integracje",
         "w_card": "ha-reef-card",
         "w_alone": "samodzielnie lub razem z ha-reefbeat-component i ha-reef-card",
+        "d_reef-colorimeter": (
+            'Komora wydrukowana w 3D i kamera ESP32-S3, które zamiast oka odczytują kolorymetryczne testy wody (azotany, azotyny, jod…), samodzielnie lub z Home Assistant. Wartości zapisywane w ha-reeftank-component, z trendem i dawką, którą proponuje z nich ReefDose lub Reefdoser EVO w dozowaniu wspomaganym, stosowaną po twoim „tak”.'
+        ),
+        "w_colorimeter": 'ha-reeftank-component, oraz ha-reefbeat-component lub ha-aquamedic-component do dozowania wspomaganego',
     },
     "pt": {
         "title": "Projetos relacionados",
@@ -627,6 +657,10 @@ T: dict[str, dict[str, str]] = {
         "w_integrations": "as quatro integrações",
         "w_card": "ha-reef-card",
         "w_alone": "sozinho, ou a par do ha-reefbeat-component e do ha-reef-card",
+        "d_reef-colorimeter": (
+            'Uma câmara impressa em 3D e uma câmara ESP32-S3 que leem no lugar do olho os testes colorimétricos da água (nitrato, nitrito, iodo…), sozinhas ou a partir do Home Assistant. Valores registados no ha-reeftank-component, com a sua tendência e a dose que uma ReefDose ou um Reefdoser EVO em doseamento assistido propõe a partir deles, aplicada depois do seu sim.'
+        ),
+        "w_colorimeter": 'ha-reeftank-component, e ha-reefbeat-component ou ha-aquamedic-component para o doseamento assistido',
     },
 }
 
@@ -640,6 +674,7 @@ WORKS_WITH = {
     "ha-reeftank-component": "w_card",
     "reeftank-catalog": "w_reeftank",
     "reefbeatEnergyBackup": "w_alone",
+    "reef-colorimeter": "w_colorimeter",
 }
 
 for _texts in T.values():
@@ -709,6 +744,7 @@ def targets() -> list[tuple[Path, str, str]]:
         "ha-reef-maintenance-component",
         "ha-reef-blueprints",
         "ha-reeftank-component",
+        "reef-colorimeter",
     ]:
         for lang in ["fr", "de", "es", "it", "nl", "pl", "pt"]:
             out.append((Path(f"{repo}/doc/{lang}/README.{lang}.md"), repo, lang))

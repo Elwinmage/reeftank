@@ -31,7 +31,7 @@ from pathlib import Path
 GH = "https://github.com/Elwinmage/{repo}"
 ASSETS = Path("assets/flower")
 
-# Served from main: an image shared by nine repositories cannot be relative.
+# Served from main: an image shared by ten repositories cannot be relative.
 # A new version therefore only shows in the READMEs once merged.
 README_IMAGE = (
     "https://raw.githubusercontent.com/Elwinmage/reeftank/main/"
@@ -71,6 +71,9 @@ PROJECTS: dict[str, dict[str, str]] = {
         "label": "Maintenance",
         "family": "integration",
     },
+    # A device rather than an integration, filed with them: it brings the
+    # water tests into Home Assistant
+    "reef-colorimeter": {"label": "Colorimeter", "family": "integration"},
     "ha-reef-blueprints": {"label": "Blueprints", "family": "infrastructure"},
     "reefbeatEnergyBackup": {"label": "Energy Backup", "family": "infrastructure"},
     "reeftank-catalog": {"label": "Catalog", "family": "content"},
@@ -94,13 +97,16 @@ RELATIONS = [
     ("ha-reef-maintenance-component", "ha-reef-blueprints"),
     ("ha-reefbeat-component", "reefbeatEnergyBackup"),
     ("ha-reeftank-component", "reeftank-catalog"),
+    ("reef-colorimeter", "ha-reeftank-component"),
+    ("reef-colorimeter", "ha-reefbeat-component"),
+    ("reef-colorimeter", "ha-aquamedic-component"),
 ]
 
 # A page gets its flower once its language is listed here.
 FLOWER_TEXT: dict[str, dict[str, str]] = {
     "en": {
         "title": "ReefTech",
-        "hint": "Nine projects that fit together. Each one also works on its own.",
+        "hint": "Ten projects that fit together. Each one also works on its own.",
         "open": "Open project",
         "nav": "ReefTech projects",
         "ha-reef-card": (
@@ -138,6 +144,10 @@ FLOWER_TEXT: dict[str, dict[str, str]] = {
         "ha-reeftank-component": (
             "A living picture of your tank: your photo, your real lamps, "
             "animated fish and corals."
+        ),
+        "reef-colorimeter": (
+            "Reads your water tests by photo and records them, with the dose "
+            "your pumps propose."
         ),
     },
 }

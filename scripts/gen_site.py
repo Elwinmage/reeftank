@@ -10,6 +10,7 @@ What it owns:
   * the project flower at the top of the page, from gen_flower.py
   * the ha-reef-maintenance-component section, which did not exist
   * the ha-reeftank-component section (with its catalog)
+  * the reef-colorimeter section, after the blueprints
   * the 3D models listed after the impeller tool (MODELS)
   * the device tables of the three integrations and of the card
   * the status legend, normalised on the one used by the READMEs
@@ -813,6 +814,45 @@ VIDEO_LABELS = {
     },
 }
 
+COLORIMETER = {
+    'en': (
+        'Reads your water tests in place of the eye.',
+        'A 3D-printed chamber and an ESP32-S3 camera board: the vial is read under always the same light against the colour chart of its kit, photographed once. Reaction timers, recognition of the test from its colour, on its own (screen and buttons), from its own page or from Home Assistant. Each value is recorded in ha-reeftank-component and comes back with its trend and the dose a ReefDose (redsea) or a Reefdoser EVO (aquamedic) in assisted dosing proposes from it: yes sets it on the pump, no leaves it pending.',
+        '**Installation:** printed parts, then a ready-made image flashed from the browser (ESPHome); the guide, in eight languages, is in the repository.',
+    ),
+    'fr': (
+        "Lit vos tests d'eau à la place de l'œil.",
+        "Une chambre imprimée en 3D et une carte ESP32-S3 avec caméra : la fiole est lue sous une lumière toujours identique, face à l'échelle de couleurs de son kit, photographiée une fois. Minuteries de réaction, reconnaissance du test à sa couleur, seul (écran et boutons), depuis sa propre page ou depuis Home Assistant. Chaque valeur est enregistrée dans ha-reeftank-component et revient avec sa tendance et la dose qu'une ReefDose (redsea) ou une Reefdoser EVO (aquamedic) en dosage assisté en déduit : oui la règle sur la pompe, non la laisse en attente.",
+        '**Installation :** pièces imprimées, puis une image toute prête flashée depuis le navigateur (ESPHome) ; le guide, en huit langues, est dans le dépôt.',
+    ),
+    'de': (
+        'Liest Ihre Wassertests anstelle des Auges.',
+        'Eine 3D-gedruckte Kammer und ein ESP32-S3-Board mit Kamera: Die Küvette wird unter immer demselben Licht gegen die Farbskala ihres Tests gelesen, die einmal fotografiert wurde. Reaktions-Timer, Erkennung des Tests an seiner Farbe, allein (Display und Tasten), über die eigene Seite oder aus Home Assistant. Jeder Wert wird in ha-reeftank-component gespeichert und kommt mit seiner Tendenz und der Dosis zurück, die eine ReefDose (redsea) oder ein Reefdoser EVO (aquamedic) in assistierter Dosierung daraus vorschlägt: Ja stellt sie an der Pumpe ein, Nein lässt sie ausstehen.',
+        '**Installation:** Druckteile, dann ein fertiges Image, im Browser geflasht (ESPHome); die Anleitung in acht Sprachen liegt im Repository.',
+    ),
+    'es': (
+        'Lee sus tests de agua en lugar del ojo.',
+        'Una cámara impresa en 3D y una placa ESP32-S3 con cámara: el vial se lee bajo una luz siempre igual frente a la escala de colores de su kit, fotografiada una sola vez. Temporizadores de reacción, reconocimiento del test por su color, solo (pantalla y botones), desde su propia página o desde Home Assistant. Cada valor se registra en ha-reeftank-component y vuelve con su tendencia y la dosis que una ReefDose (redsea) o una Reefdoser EVO (aquamedic) en dosificación asistida propone a partir de él: sí la ajusta en la bomba, no la deja pendiente.',
+        '**Instalación:** piezas impresas, y luego una imagen lista grabada desde el navegador (ESPHome); la guía, en ocho idiomas, está en el repositorio.',
+    ),
+    'it': (
+        "Legge i vostri test dell'acqua al posto dell'occhio.",
+        'Una camera stampata in 3D e una scheda ESP32-S3 con fotocamera: la provetta viene letta sotto una luce sempre uguale di fronte alla scala dei colori del suo kit, fotografata una volta. Timer di reazione, riconoscimento del test dal colore, da solo (schermo e pulsanti), dalla sua pagina o da Home Assistant. Ogni valore viene registrato in ha-reeftank-component e torna con la sua tendenza e la dose che una ReefDose (redsea) o una Reefdoser EVO (aquamedic) in dosaggio assistito ne ricava: sì la imposta sulla pompa, no la lascia in sospeso.',
+        "**Installazione:** pezzi stampati, poi un'immagine pronta programmata dal browser (ESPHome); la guida, in otto lingue, è nel repository.",
+    ),
+    'pl': (
+        'Odczytuje testy wody zamiast oka.',
+        'Komora wydrukowana w 3D i płytka ESP32-S3 z kamerą: fiolka jest odczytywana w zawsze tym samym świetle względem skali barw swojego zestawu, sfotografowanej raz. Liczniki czasu reakcji, rozpoznawanie testu po kolorze, samodzielnie (ekran i przyciski), z własnej strony albo z Home Assistant. Każda wartość jest zapisywana w ha-reeftank-component i wraca z trendem oraz dawką, którą proponuje z niej ReefDose (redsea) lub Reefdoser EVO (aquamedic) w dozowaniu wspomaganym: tak ustawia ją na pompie, nie zostawia ją do decyzji.',
+        '**Instalacja:** części drukowane, potem gotowy obraz wgrany z przeglądarki (ESPHome); instrukcja w ośmiu językach jest w repozytorium.',
+    ),
+    'pt': (
+        'Lê os seus testes de água no lugar do olho.',
+        'Uma câmara impressa em 3D e uma placa ESP32-S3 com câmara: o frasco é lido sob uma luz sempre igual em frente à escala de cores do seu kit, fotografada uma vez. Temporizadores de reação, reconhecimento do teste pela cor, sozinho (ecrã e botões), a partir da sua própria página ou do Home Assistant. Cada valor é registado no ha-reeftank-component e volta com a sua tendência e a dose que uma ReefDose (redsea) ou um Reefdoser EVO (aquamedic) em doseamento assistido propõe a partir dele: sim define-a na bomba, não deixa-a pendente.',
+        '**Instalação:** peças impressas, depois uma imagem pronta gravada a partir do navegador (ESPHome); o guia, em oito idiomas, está no repositório.',
+    ),
+}
+
+
 BLUEPRINTS = {
     "en": (
         "Automation blueprints for the whole ecosystem.",
@@ -1105,6 +1145,23 @@ def blueprints_section(lang: str) -> str:
     return block("blueprints", content)
 
 
+def colorimeter_section(lang: str) -> str:
+    """The water-test reader: a device of its own, filed after the blueprints."""
+    title, body, install = COLORIMETER[lang]
+    repo = "https://github.com/Elwinmage/reef-colorimeter"
+    content = f"""#### 🧪 [reef-colorimeter]({repo})
+
+**{title}**
+
+[![GH-release](https://img.shields.io/github/v/release/Elwinmage/reef-colorimeter.svg?style=flat-square)]({repo}/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+{body}
+
+{install}"""
+    return block("colorimeter", content)
+
+
 def maintenance_section(lang: str) -> str:
     t = T[lang]
     repo = "https://github.com/Elwinmage/ha-reef-maintenance-component"
@@ -1221,6 +1278,7 @@ def contact_section(lang: str) -> str:
         "reeftank-catalog",
         "reefbeatEnergyBackup",
         "ha-reef-blueprints",
+        "reef-colorimeter",
     ]
     links = " · ".join(
         [f"[{r}]({DISCUSS.format(repo=r)})" for r in with_discussions]
@@ -1406,6 +1464,25 @@ def apply(lang: str) -> None:
         text = (
             text[: at.start()]
             + blueprints_section(lang)
+            + "\n\n---\n\n"
+            + text[at.start() :]
+        )
+
+    # The colorimeter: right after the blueprints, before the 3D models.
+    if START.format(name="colorimeter") in text:
+        pattern = re.compile(
+            re.escape(START.format(name="colorimeter"))
+            + r".*?"
+            + re.escape(END.format(name="colorimeter")),
+            re.DOTALL,
+        )
+        text = pattern.sub(lambda _: colorimeter_section(lang), text, count=1)
+    else:
+        at = re.search(r"^## 📐 ", text, re.MULTILINE)
+        assert at, f"{lang}: 3D models heading not found"
+        text = (
+            text[: at.start()]
+            + colorimeter_section(lang)
             + "\n\n---\n\n"
             + text[at.start() :]
         )
