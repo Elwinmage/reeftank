@@ -44,6 +44,11 @@ README_IMAGE_WIDTH = 480
 # the labels of the bottom petals out of the box.
 RADIUS = 36.0
 
+# Width of an icon, as a share of the flower: with more petals it has to
+# shrink, or an icon covers the label of its neighbour. Same value as --w in
+# _includes/ecosystem-flower.html.
+ICON_SIZE = 0.16
+
 THUMB_SIZE = 192
 
 # Animated SVG: one step showing the whole flower, then one per project.
@@ -74,6 +79,8 @@ PROJECTS: dict[str, dict[str, str]] = {
     # A device rather than an integration, filed with them: it brings the
     # water tests into Home Assistant
     "reef-colorimeter": {"label": "Colorimeter", "family": "integration"},
+    # On its own, with its card and its blueprint: no relation below
+    "reef-co2-scrubber": {"label": "CO₂ Scrubber", "family": "integration"},
     "ha-reef-blueprints": {"label": "Blueprints", "family": "infrastructure"},
     "reefbeatEnergyBackup": {"label": "Energy Backup", "family": "infrastructure"},
     "reeftank-catalog": {"label": "Catalog", "family": "content"},
@@ -106,7 +113,7 @@ RELATIONS = [
 FLOWER_TEXT: dict[str, dict[str, str]] = {
     "en": {
         "title": "ReefTech",
-        "hint": "Ten projects that fit together. Each one also works on its own.",
+        "hint": "Eleven projects that fit together. Each one also works on its own.",
         "open": "Open project",
         "nav": "ReefTech projects",
         "ha-reef-card": (
@@ -149,6 +156,112 @@ FLOWER_TEXT: dict[str, dict[str, str]] = {
             "Reads your water tests by photo and records them, with the dose "
             "your pumps propose."
         ),
+        "reef-co2-scrubber": (
+            "Raises the pH by taking the CO₂ out of the skimmer's air, watched "
+            "from Home Assistant. In development."
+        ),
+    },
+    "fr": {
+        "title": "ReefTech",
+        "hint": "Onze projets qui s'emboîtent. Chacun fonctionne aussi seul.",
+        "open": "Ouvrir le projet",
+        "nav": "Projets ReefTech",
+        "ha-reef-card": "La carte Lovelace de tout l'écosystème récifal, et le seul moyen d'éditer les programmes avancés.",
+        "ha-reefbeat-component": "Les appareils Red Sea ReefBeat dans Home Assistant, en local et sans cloud.",
+        "ha-aquamedic-component": "Pompes de brassage, de remontée, doseuses et écumeurs Aqua Medic, via l'API Gizwits.",
+        "ha-vson-component": "Distributeurs de nourriture VSON, par le cloud du fabricant ou en local après reflashage en ESPHome.",
+        "ha-reef-maintenance-component": "Nettoyage et usure des équipements auxquels Home Assistant ne sait pas parler.",
+        "reef-colorimeter": "Lit les tests d'eau colorimétriques à la place de l'œil, dans une chambre imprimée en 3D, et rapporte la nouvelle dose que proposent les pompes doseuses. En cours de développement.",
+        "reef-co2-scrubber": "Remonte le pH en retirant le CO₂ de l'air de l'écumeur, avec un suivi dans Home Assistant. En cours de développement.",
+        "ha-reef-blueprints": "Automatisations partagées : entretien en retard, appareil injoignable, test de chauffage.",
+        "reefbeatEnergyBackup": "Service sur Raspberry Pi qui tient le matériel vital du bac pendant une coupure de courant.",
+        "reeftank-catalog": "Les fiches de poissons, d'invertébrés et de plantes utilisées par la vue aquarium.",
+        "ha-reeftank-component": "Le bac lui-même : scènes, vivant et suivi des paramètres de l'eau.",
+    },
+    "de": {
+        "title": "ReefTech",
+        "hint": "Elf Projekte, die ineinandergreifen. Jedes funktioniert auch allein.",
+        "open": "Projekt öffnen",
+        "nav": "ReefTech-Projekte",
+        "ha-reef-card": "Die Lovelace-Karte für das gesamte Riff-Ökosystem und der einzige Weg, erweiterte Programme zu bearbeiten.",
+        "ha-reefbeat-component": "Die Red-Sea-ReefBeat-Geräte in Home Assistant, lokal und ohne Cloud.",
+        "ha-aquamedic-component": "Strömungspumpen, Rückförderpumpen, Dosierpumpen und Abschäumer von Aqua Medic, über die Gizwits-API.",
+        "ha-vson-component": "VSON-Futterautomaten, über die Hersteller-Cloud oder lokal nach dem Umflashen auf ESPHome.",
+        "ha-reef-maintenance-component": "Reinigung und Verschleiß der Geräte, mit denen Home Assistant nicht sprechen kann.",
+        "reef-colorimeter": "Liest kolorimetrische Wassertests anstelle des Auges, in einer 3D-gedruckten Kammer, und bringt die neue Dosis, die die Dosierpumpen vorschlagen. In Entwicklung.",
+        "reef-co2-scrubber": "Hebt den pH-Wert, indem es der Luft des Abschäumers CO₂ entzieht, mit Überwachung in Home Assistant. In Entwicklung.",
+        "ha-reef-blueprints": "Gemeinsame Automatisierungen: überfällige Wartung, nicht erreichbares Gerät, Heizungstest.",
+        "reefbeatEnergyBackup": "Dienst auf einem Raspberry Pi, der die lebenswichtige Technik des Beckens bei einem Stromausfall am Laufen hält.",
+        "reeftank-catalog": "Die Steckbriefe von Fischen, Wirbellosen und Pflanzen, die die Aquarienansicht verwendet.",
+        "ha-reeftank-component": "Das Becken selbst: Szenen, Besatz und Überwachung der Wasserwerte.",
+    },
+    "es": {
+        "title": "ReefTech",
+        "hint": "Once proyectos que encajan entre sí. Cada uno funciona también por su cuenta.",
+        "open": "Abrir el proyecto",
+        "nav": "Proyectos ReefTech",
+        "ha-reef-card": "La tarjeta Lovelace de todo el ecosistema de arrecife, y la única forma de editar los programas avanzados.",
+        "ha-reefbeat-component": "Los aparatos Red Sea ReefBeat en Home Assistant, en local y sin nube.",
+        "ha-aquamedic-component": "Bombas de movimiento, de retorno, dosificadoras y skimmers Aqua Medic, mediante la API de Gizwits.",
+        "ha-vson-component": "Comederos automáticos VSON, a través de la nube del fabricante o en local tras reflashearlos con ESPHome.",
+        "ha-reef-maintenance-component": "Limpieza y desgaste de los equipos con los que Home Assistant no sabe hablar.",
+        "reef-colorimeter": "Lee los test de agua colorimétricos en lugar del ojo, en una cámara impresa en 3D, y trae la nueva dosis que proponen las bombas dosificadoras. En desarrollo.",
+        "reef-co2-scrubber": "Sube el pH retirando el CO₂ del aire del skimmer, con seguimiento en Home Assistant. En desarrollo.",
+        "ha-reef-blueprints": "Automatizaciones compartidas: mantenimiento atrasado, aparato inaccesible, prueba del calentador.",
+        "reefbeatEnergyBackup": "Servicio en Raspberry Pi que mantiene el equipo vital del acuario durante un corte de luz.",
+        "reeftank-catalog": "Las fichas de peces, invertebrados y plantas que usa la vista del acuario.",
+        "ha-reeftank-component": "El propio acuario: escenas, seres vivos y seguimiento de los parámetros del agua.",
+    },
+    "it": {
+        "title": "ReefTech",
+        "hint": "Undici progetti che si incastrano tra loro. Ognuno funziona anche da solo.",
+        "open": "Apri il progetto",
+        "nav": "Progetti ReefTech",
+        "ha-reef-card": "La card Lovelace di tutto l'ecosistema di barriera, e l'unico modo per modificare i programmi avanzati.",
+        "ha-reefbeat-component": "I dispositivi Red Sea ReefBeat in Home Assistant, in locale e senza cloud.",
+        "ha-aquamedic-component": "Pompe di movimento, di risalita, dosatrici e schiumatoi Aqua Medic, tramite l'API Gizwits.",
+        "ha-vson-component": "Mangiatoie automatiche VSON, tramite il cloud del produttore o in locale dopo il reflash con ESPHome.",
+        "ha-reef-maintenance-component": "Pulizia e usura delle apparecchiature con cui Home Assistant non sa parlare.",
+        "reef-colorimeter": "Legge i test colorimetrici dell'acqua al posto dell'occhio, in una camera stampata in 3D, e riporta la nuova dose proposta dalle pompe dosatrici. In fase di sviluppo.",
+        "reef-co2-scrubber": "Alza il pH togliendo la CO₂ dall'aria dello schiumatoio, con monitoraggio in Home Assistant. In fase di sviluppo.",
+        "ha-reef-blueprints": "Automazioni condivise: manutenzione in ritardo, dispositivo irraggiungibile, test del riscaldatore.",
+        "reefbeatEnergyBackup": "Servizio su Raspberry Pi che tiene in funzione l'attrezzatura vitale della vasca durante un'interruzione di corrente.",
+        "reeftank-catalog": "Le schede di pesci, invertebrati e piante usate dalla vista dell'acquario.",
+        "ha-reeftank-component": "La vasca stessa: scene, organismi e monitoraggio dei parametri dell'acqua.",
+    },
+    "pl": {
+        "title": "ReefTech",
+        "hint": "Jedenaście projektów, które się uzupełniają. Każdy działa też samodzielnie.",
+        "open": "Otwórz projekt",
+        "nav": "Projekty ReefTech",
+        "ha-reef-card": "Karta Lovelace całego ekosystemu rafowego i jedyny sposób na edycję zaawansowanych programów.",
+        "ha-reefbeat-component": "Urządzenia Red Sea ReefBeat w Home Assistant, lokalnie i bez chmury.",
+        "ha-aquamedic-component": "Pompy cyrkulacyjne, powrotne i dozujące oraz odpieniacze Aqua Medic, przez API Gizwits.",
+        "ha-vson-component": "Karmniki VSON, przez chmurę producenta lub lokalnie po wgraniu ESPHome.",
+        "ha-reef-maintenance-component": "Czyszczenie i zużycie sprzętu, z którym Home Assistant nie potrafi rozmawiać.",
+        "reef-colorimeter": "Odczytuje kolorymetryczne testy wody zamiast oka, w komorze wydrukowanej w 3D, i podaje nową dawkę proponowaną przez pompy dozujące. W trakcie tworzenia.",
+        "reef-co2-scrubber": "Podnosi pH, usuwając CO₂ z powietrza odpieniacza, z nadzorem w Home Assistant. W trakcie tworzenia.",
+        "ha-reef-blueprints": "Wspólne automatyzacje: zaległa konserwacja, nieosiągalne urządzenie, test grzałki.",
+        "reefbeatEnergyBackup": "Usługa na Raspberry Pi, która podtrzymuje kluczowy sprzęt akwarium podczas awarii zasilania.",
+        "reeftank-catalog": "Karty ryb, bezkręgowców i roślin używane przez widok akwarium.",
+        "ha-reeftank-component": "Samo akwarium: sceny, obsada i śledzenie parametrów wody.",
+    },
+    "pt": {
+        "title": "ReefTech",
+        "hint": "Onze projetos que se encaixam. Cada um funciona também sozinho.",
+        "open": "Abrir o projeto",
+        "nav": "Projetos ReefTech",
+        "ha-reef-card": "O cartão Lovelace de todo o ecossistema de recife, e a única forma de editar os programas avançados.",
+        "ha-reefbeat-component": "Os aparelhos Red Sea ReefBeat no Home Assistant, em local e sem cloud.",
+        "ha-aquamedic-component": "Bombas de circulação, de retorno, doseadoras e escumadores Aqua Medic, através da API Gizwits.",
+        "ha-vson-component": "Alimentadores automáticos VSON, pela cloud do fabricante ou em local depois de reprogramados com ESPHome.",
+        "ha-reef-maintenance-component": "Limpeza e desgaste dos equipamentos com que o Home Assistant não sabe falar.",
+        "reef-colorimeter": "Lê os testes de água colorimétricos no lugar do olho, numa câmara impressa em 3D, e traz a nova dose proposta pelas bombas doseadoras. Em desenvolvimento.",
+        "reef-co2-scrubber": "Sobe o pH retirando o CO₂ do ar do escumador, com acompanhamento no Home Assistant. Em desenvolvimento.",
+        "ha-reef-blueprints": "Automatizações partilhadas: manutenção em atraso, aparelho inacessível, teste do aquecedor.",
+        "reefbeatEnergyBackup": "Serviço em Raspberry Pi que mantém o equipamento vital do aquário durante um corte de energia.",
+        "reeftank-catalog": "As fichas de peixes, invertebrados e plantas usadas pela vista do aquário.",
+        "ha-reeftank-component": "O próprio aquário: cenas, seres vivos e acompanhamento dos parâmetros da água.",
     },
 }
 
@@ -287,7 +400,7 @@ def readme_image(root: Path, out: Path) -> None:
         canvas = Image.alpha_composite(canvas, layer)
 
     draw = ImageDraw.Draw(canvas)
-    icon_size = int(size * 0.18)
+    icon_size = int(size * ICON_SIZE)
     ring = int(size * 0.007)
     label_font = load_font(int(size * 0.0235))
     for index, (repo, project) in enumerate(PROJECTS.items()):
@@ -375,7 +488,7 @@ def animated_svg(out: Path) -> None:
     repos = list(PROJECTS)
     size = SVG_SIZE
     mid = size / 2
-    half = size * 0.09
+    half = size * ICON_SIZE / 2
     duration = (len(repos) + 1) * SVG_STEP_SECONDS
 
     css = [

@@ -65,6 +65,7 @@ REPOS = [
     "ha-reeftank-component",
     "reeftank-catalog",
     "reef-colorimeter",
+    "reef-co2-scrubber",
     "ha-reef-blueprints",
     "reefbeatEnergyBackup",
 ]
@@ -80,7 +81,12 @@ EMOJI = {
     "ha-reef-blueprints": "🐬",
     "reefbeatEnergyBackup": "⚡",
     "reef-colorimeter": "🧪",
+    "reef-co2-scrubber": "🫧",
 }
+
+# Projects not in service yet: their description opens with the 🚧 of the
+# status legend. Remove a repository from here once it is used.
+IN_DEVELOPMENT = ["reef-colorimeter", "reef-co2-scrubber"]
 
 # --------------------------------------------------------------------------
 # Translations. "d_<repo>" is the description cell for that project.
@@ -154,9 +160,14 @@ T: dict[str, dict[str, str]] = {
         "w_card": "ha-reef-card",
         "w_alone": "standalone, or alongside ha-reefbeat-component and ha-reef-card",
         "d_reef-colorimeter": (
-            'A 3D-printed chamber and an ESP32-S3 camera that read colorimetric water tests (nitrate, nitrite, iodine...) in place of the eye, on its own or from Home Assistant. Values recorded in ha-reeftank-component, with their trend and the dose a ReefDose or Reefdoser EVO in assisted dosing proposes from them, applied after your yes.'
+            'A 3D-printed chamber and an ESP32-S3 camera that read colorimetric water tests (nitrate, nitrite, iodine...) in place of the eye, on its own or from Home Assistant. Values recorded in ha-reeftank-component, with their trend and the dose a ReefDose, Reefdoser EVO or Chihiros pump in assisted dosing proposes from them, applied after your yes.'
         ),
-        "w_colorimeter": 'ha-reeftank-component, and ha-reefbeat-component or ha-aquamedic-component for assisted dosing',
+        "w_colorimeter": 'ha-reeftank-component, and ha-reefbeat-component or ha-aquamedic-component for assisted dosing (Red Sea, Aqua Medic)',
+        "in_development": "In development",
+        "d_reef-co2-scrubber": (
+            "A 3D-printed recirculating CO₂ scrubber (soda lime): the air of the skimmer cup goes back through the soda lime instead of being released in the room. With its water trap and its monitoring in Home Assistant: soda lime usage seen by a camera, air flow and trap level, its own Lovelace card and a blueprint for the three alerts."
+        ),
+        "w_scrubber": "on its own: its Lovelace card and its blueprint come with it",
     },
     "fr": {
         "title": "Projets liés",
@@ -225,9 +236,14 @@ T: dict[str, dict[str, str]] = {
         "w_card": "ha-reef-card",
         "w_alone": "seul, ou avec ha-reefbeat-component et ha-reef-card",
         "d_reef-colorimeter": (
-            "Une chambre imprimée en 3D et une caméra ESP32-S3 qui lisent à la place de l'œil les tests d'eau colorimétriques (nitrate, nitrite, iode…), seules ou depuis Home Assistant. Valeurs enregistrées dans ha-reeftank-component, avec leur tendance et la dose qu'une ReefDose ou une Reefdoser EVO en dosage assisté en déduit, appliquée après votre accord."
+            "Une chambre imprimée en 3D et une caméra ESP32-S3 qui lisent à la place de l'œil les tests d'eau colorimétriques (nitrate, nitrite, iode…), seules ou depuis Home Assistant. Valeurs enregistrées dans ha-reeftank-component, avec leur tendance et la dose qu'une ReefDose, une Reefdoser EVO ou une pompe Chihiros en dosage assisté en déduit, appliquée après votre accord."
         ),
-        "w_colorimeter": 'ha-reeftank-component, et ha-reefbeat-component ou ha-aquamedic-component pour le dosage assisté',
+        "w_colorimeter": 'ha-reeftank-component, et ha-reefbeat-component ou ha-aquamedic-component pour le dosage assisté (Red Sea, Aqua Medic)',
+        "in_development": "En cours de développement",
+        "d_reef-co2-scrubber": (
+            "Un épurateur de CO₂ à recirculation (chaux sodée) imprimé en 3D : l'air du godet de l'écumeur repasse par la chaux sodée au lieu d'être rejeté dans la pièce. Avec son piège à eau et son suivi dans Home Assistant : usure de la chaux sodée vue par une caméra, débit d'air et niveau du piège, sa propre carte Lovelace et un blueprint pour les trois alertes."
+        ),
+        "w_scrubber": "seul : sa carte Lovelace et son blueprint sont fournis",
     },
     "de": {
         "title": "Verwandte Projekte",
@@ -299,9 +315,14 @@ T: dict[str, dict[str, str]] = {
             "eigenständig oder zusammen mit ha-reefbeat-component und ha-reef-card"
         ),
         "d_reef-colorimeter": (
-            'Eine 3D-gedruckte Kammer und eine ESP32-S3-Kamera, die kolorimetrische Wassertests (Nitrat, Nitrit, Iod…) anstelle des Auges lesen, allein oder aus Home Assistant. Die Werte werden in ha-reeftank-component gespeichert, mit ihrer Tendenz und der Dosis, die eine ReefDose oder ein Reefdoser EVO in assistierter Dosierung daraus vorschlägt, angewendet nach Ihrem Ja.'
+            'Eine 3D-gedruckte Kammer und eine ESP32-S3-Kamera, die kolorimetrische Wassertests (Nitrat, Nitrit, Iod…) anstelle des Auges lesen, allein oder aus Home Assistant. Die Werte werden in ha-reeftank-component gespeichert, mit ihrer Tendenz und der Dosis, die eine ReefDose, ein Reefdoser EVO oder eine Chihiros-Pumpe in assistierter Dosierung daraus vorschlägt, angewendet nach Ihrem Ja.'
         ),
-        "w_colorimeter": 'ha-reeftank-component, und ha-reefbeat-component oder ha-aquamedic-component für die assistierte Dosierung',
+        "w_colorimeter": 'ha-reeftank-component, und ha-reefbeat-component oder ha-aquamedic-component für die assistierte Dosierung (Red Sea, Aqua Medic)',
+        "in_development": "In Entwicklung",
+        "d_reef-co2-scrubber": (
+            "Ein 3D-gedruckter CO₂-Abscheider im Umluftbetrieb (Atemkalk): Die Luft aus dem Abschäumertopf läuft wieder durch den Atemkalk, statt in den Raum zu entweichen. Mit Wasserabscheider und Überwachung in Home Assistant: Verbrauch des Atemkalks per Kamera, Luftstrom und Füllstand des Abscheiders, eigene Lovelace-Karte und ein Blueprint für die drei Warnungen."
+        ),
+        "w_scrubber": "eigenständig: Lovelace-Karte und Blueprint sind dabei",
     },
     "es": {
         "title": "Proyectos relacionados",
@@ -370,9 +391,14 @@ T: dict[str, dict[str, str]] = {
         "w_card": "ha-reef-card",
         "w_alone": "por su cuenta, o junto a ha-reefbeat-component y ha-reef-card",
         "d_reef-colorimeter": (
-            'Una cámara impresa en 3D y una cámara ESP32-S3 que leen en lugar del ojo los tests colorimétricos del agua (nitrato, nitrito, yodo…), solas o desde Home Assistant. Valores registrados en ha-reeftank-component, con su tendencia y la dosis que una ReefDose o una Reefdoser EVO en dosificación asistida propone a partir de ellos, aplicada tras su sí.'
+            'Una cámara impresa en 3D y una cámara ESP32-S3 que leen en lugar del ojo los tests colorimétricos del agua (nitrato, nitrito, yodo…), solas o desde Home Assistant. Valores registrados en ha-reeftank-component, con su tendencia y la dosis que una ReefDose, una Reefdoser EVO o una bomba Chihiros en dosificación asistida propone a partir de ellos, aplicada tras su sí.'
         ),
-        "w_colorimeter": 'ha-reeftank-component, y ha-reefbeat-component o ha-aquamedic-component para la dosificación asistida',
+        "w_colorimeter": 'ha-reeftank-component, y ha-reefbeat-component o ha-aquamedic-component para la dosificación asistida (Red Sea, Aqua Medic)',
+        "in_development": "En desarrollo",
+        "d_reef-co2-scrubber": (
+            "Un depurador de CO₂ con recirculación (cal sodada) impreso en 3D: el aire del vaso del skimmer vuelve a pasar por la cal sodada en lugar de salir a la habitación. Con su trampa de agua y su seguimiento en Home Assistant: desgaste de la cal sodada visto por una cámara, caudal de aire y nivel de la trampa, su propia tarjeta Lovelace y un blueprint para las tres alertas."
+        ),
+        "w_scrubber": "por su cuenta: incluye su tarjeta Lovelace y su blueprint",
     },
     "it": {
         "title": "Progetti correlati",
@@ -443,9 +469,14 @@ T: dict[str, dict[str, str]] = {
         "w_card": "ha-reef-card",
         "w_alone": "da solo, o insieme a ha-reefbeat-component e ha-reef-card",
         "d_reef-colorimeter": (
-            "Una camera stampata in 3D e una fotocamera ESP32-S3 che leggono al posto dell'occhio i test colorimetrici dell'acqua (nitrato, nitrito, iodio…), da sole o da Home Assistant. Valori registrati in ha-reeftank-component, con la loro tendenza e la dose che una ReefDose o una Reefdoser EVO in dosaggio assistito ne ricava, applicata dopo il vostro sì."
+            "Una camera stampata in 3D e una fotocamera ESP32-S3 che leggono al posto dell'occhio i test colorimetrici dell'acqua (nitrato, nitrito, iodio…), da sole o da Home Assistant. Valori registrati in ha-reeftank-component, con la loro tendenza e la dose che una ReefDose, una Reefdoser EVO o una pompa Chihiros in dosaggio assistito ne ricava, applicata dopo il vostro sì."
         ),
-        "w_colorimeter": 'ha-reeftank-component, e ha-reefbeat-component o ha-aquamedic-component per il dosaggio assistito',
+        "w_colorimeter": 'ha-reeftank-component, e ha-reefbeat-component o ha-aquamedic-component per il dosaggio assistito (Red Sea, Aqua Medic)',
+        "in_development": "In fase di sviluppo",
+        "d_reef-co2-scrubber": (
+            "Uno scrubber di CO₂ a ricircolo (calce sodata) stampato in 3D: l'aria del bicchiere dello schiumatoio ripassa nella calce sodata invece di uscire nella stanza. Con la sua trappola per l'acqua e il monitoraggio in Home Assistant: consumo della calce sodata visto da una fotocamera, flusso d'aria e livello della trappola, la sua scheda Lovelace e un blueprint per i tre avvisi."
+        ),
+        "w_scrubber": "da solo: scheda Lovelace e blueprint sono inclusi",
     },
     "nl": {
         "title": "Verwante projecten",
@@ -516,9 +547,14 @@ T: dict[str, dict[str, str]] = {
         "w_card": "ha-reef-card",
         "w_alone": "zelfstandig, of samen met ha-reefbeat-component en ha-reef-card",
         "d_reef-colorimeter": (
-            'Een 3D-geprinte kamer en een ESP32-S3-camera die colorimetrische watertests (nitraat, nitriet, jodium…) lezen in plaats van het oog, zelfstandig of vanuit Home Assistant. Waarden vastgelegd in ha-reeftank-component, met hun trend en de dosis die een ReefDose of Reefdoser EVO in geassisteerd doseren ervan voorstelt, toegepast na uw ja.'
+            'Een 3D-geprinte kamer en een ESP32-S3-camera die colorimetrische watertests (nitraat, nitriet, jodium…) lezen in plaats van het oog, zelfstandig of vanuit Home Assistant. Waarden vastgelegd in ha-reeftank-component, met hun trend en de dosis die een ReefDose, Reefdoser EVO of Chihiros-pomp in geassisteerd doseren ervan voorstelt, toegepast na uw ja.'
         ),
-        "w_colorimeter": 'ha-reeftank-component, en ha-reefbeat-component of ha-aquamedic-component voor geassisteerd doseren',
+        "w_colorimeter": 'ha-reeftank-component, en ha-reefbeat-component of ha-aquamedic-component voor geassisteerd doseren (Red Sea, Aqua Medic)',
+        "in_development": "In ontwikkeling",
+        "d_reef-co2-scrubber": (
+            "Een 3D-geprinte CO₂-scrubber met recirculatie (natronkalk): de lucht uit de beker van de afschuimer gaat weer door de natronkalk in plaats van de kamer in. Met een waterafscheider en opvolging in Home Assistant: verbruik van de natronkalk gezien door een camera, luchtstroom en niveau van de afscheider, een eigen Lovelace-kaart en een blueprint voor de drie meldingen."
+        ),
+        "w_scrubber": "zelfstandig: de Lovelace-kaart en de blueprint zitten erbij",
     },
     "pl": {
         "title": "Powiązane projekty",
@@ -587,9 +623,14 @@ T: dict[str, dict[str, str]] = {
         "w_card": "ha-reef-card",
         "w_alone": "samodzielnie lub razem z ha-reefbeat-component i ha-reef-card",
         "d_reef-colorimeter": (
-            'Komora wydrukowana w 3D i kamera ESP32-S3, które zamiast oka odczytują kolorymetryczne testy wody (azotany, azotyny, jod…), samodzielnie lub z Home Assistant. Wartości zapisywane w ha-reeftank-component, z trendem i dawką, którą proponuje z nich ReefDose lub Reefdoser EVO w dozowaniu wspomaganym, stosowaną po twoim „tak”.'
+            'Komora wydrukowana w 3D i kamera ESP32-S3, które zamiast oka odczytują kolorymetryczne testy wody (azotany, azotyny, jod…), samodzielnie lub z Home Assistant. Wartości zapisywane w ha-reeftank-component, z trendem i dawką, którą proponuje z nich ReefDose, Reefdoser EVO lub pompa Chihiros w dozowaniu wspomaganym, stosowaną po twoim „tak”.'
         ),
-        "w_colorimeter": 'ha-reeftank-component, oraz ha-reefbeat-component lub ha-aquamedic-component do dozowania wspomaganego',
+        "w_colorimeter": 'ha-reeftank-component, oraz ha-reefbeat-component lub ha-aquamedic-component do dozowania wspomaganego (Red Sea, Aqua Medic)',
+        "in_development": "W trakcie tworzenia",
+        "d_reef-co2-scrubber": (
+            "Wydrukowany w 3D pochłaniacz CO₂ z recyrkulacją (wapno sodowane): powietrze z kubka odpieniacza wraca przez wapno sodowane, zamiast trafiać do pokoju. Z łapaczem wody i nadzorem w Home Assistant: zużycie wapna sodowanego widziane przez kamerę, przepływ powietrza i poziom łapacza, własna karta Lovelace i blueprint trzech alertów."
+        ),
+        "w_scrubber": "samodzielnie: karta Lovelace i blueprint są w zestawie",
     },
     "pt": {
         "title": "Projetos relacionados",
@@ -658,9 +699,14 @@ T: dict[str, dict[str, str]] = {
         "w_card": "ha-reef-card",
         "w_alone": "sozinho, ou a par do ha-reefbeat-component e do ha-reef-card",
         "d_reef-colorimeter": (
-            'Uma câmara impressa em 3D e uma câmara ESP32-S3 que leem no lugar do olho os testes colorimétricos da água (nitrato, nitrito, iodo…), sozinhas ou a partir do Home Assistant. Valores registados no ha-reeftank-component, com a sua tendência e a dose que uma ReefDose ou um Reefdoser EVO em doseamento assistido propõe a partir deles, aplicada depois do seu sim.'
+            'Uma câmara impressa em 3D e uma câmara ESP32-S3 que leem no lugar do olho os testes colorimétricos da água (nitrato, nitrito, iodo…), sozinhas ou a partir do Home Assistant. Valores registados no ha-reeftank-component, com a sua tendência e a dose que uma ReefDose, um Reefdoser EVO ou uma bomba Chihiros em doseamento assistido propõe a partir deles, aplicada depois do seu sim.'
         ),
-        "w_colorimeter": 'ha-reeftank-component, e ha-reefbeat-component ou ha-aquamedic-component para o doseamento assistido',
+        "w_colorimeter": 'ha-reeftank-component, e ha-reefbeat-component ou ha-aquamedic-component para o doseamento assistido (Red Sea, Aqua Medic)',
+        "in_development": "Em desenvolvimento",
+        "d_reef-co2-scrubber": (
+            "Um depurador de CO₂ com recirculação (cal sodada) impresso em 3D: o ar do copo do escumador volta a passar pela cal sodada em vez de sair para a divisão. Com o seu coletor de água e o seu acompanhamento no Home Assistant: consumo da cal sodada visto por uma câmara, fluxo de ar e nível do coletor, o seu próprio cartão Lovelace e um blueprint para os três alertas."
+        ),
+        "w_scrubber": "sozinho: o cartão Lovelace e o blueprint vêm incluídos",
     },
 }
 
@@ -675,6 +721,7 @@ WORKS_WITH = {
     "reeftank-catalog": "w_reeftank",
     "reefbeatEnergyBackup": "w_alone",
     "reef-colorimeter": "w_colorimeter",
+    "reef-co2-scrubber": "w_scrubber",
 }
 
 for _texts in T.values():
@@ -745,6 +792,7 @@ def targets() -> list[tuple[Path, str, str]]:
         "ha-reef-blueprints",
         "ha-reeftank-component",
         "reef-colorimeter",
+        "reef-co2-scrubber",
     ]:
         for lang in ["fr", "de", "es", "it", "nl", "pl", "pt"]:
             out.append((Path(f"{repo}/doc/{lang}/README.{lang}.md"), repo, lang))
@@ -807,11 +855,14 @@ def build_block(current: str, lang: str) -> str:
         else:
             emoji = EMOJI.get(repo, "")
             label = f'{emoji}<br /><a href="{GH.format(repo=repo)}"><b>{repo}</b></a>'
+        what = t["d_" + repo]
+        if repo in IN_DEVELOPMENT:
+            what = f"🚧 **{t['in_development']}.** {what}"
         lines += [
             "  <tr>",
             f"    <td>{icon}</td>",
             f"    <td>{label}</td>",
-            f"    <td>{md_to_html(t['d_' + repo])}</td>",
+            f"    <td>{md_to_html(what)}</td>",
             f"    <td>{md_to_html(t[WORKS_WITH[repo]])}</td>",
             "  </tr>",
         ]

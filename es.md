@@ -20,6 +20,74 @@ Bienvenido a la documentación de mis proyectos para acuarios de arrecife.
        style="width:100%; border-radius: 8px;height: 390px;object-fit: cover;">
 </video>
 
+<!-- generated:flower:start -->
+
+{% include ecosystem-flower.html %}
+
+<nav class="eco-flower" aria-label="Proyectos ReefTech" data-open="Abrir el proyecto" data-hint="Once proyectos que encajan entre sí. Cada uno funciona también por su cuenta.">
+  <div class="eco-center">
+    <strong>ReefTech</strong>
+    <span>Once proyectos que encajan entre sí. Cada uno funciona también por su cuenta.</span>
+  </div>
+  <a class="eco-petal" href="https://github.com/Elwinmage/ha-reef-card" data-repo="ha-reef-card" data-links="ha-reefbeat-component ha-aquamedic-component ha-vson-component ha-reef-maintenance-component ha-reeftank-component reefbeatEnergyBackup" style="--a:0deg;--x:50.00%;--y:14.00%;--c:#0f7f47">
+    <img src="{{ '/assets/flower/ha-reef-card.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">Reef Card</span>
+    <span class="eco-text"><strong>ha-reef-card</strong><span>La tarjeta Lovelace de todo el ecosistema de arrecife, y la única forma de editar los programas avanzados.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/ha-reefbeat-component" data-repo="ha-reefbeat-component" data-links="ha-reef-blueprints reefbeatEnergyBackup ha-reef-card reef-colorimeter" style="--a:32.7273deg;--x:69.46%;--y:19.71%;--c:#1e6bb8">
+    <img src="{{ '/assets/flower/ha-reefbeat-component.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">ReefBeat</span>
+    <span class="eco-text"><strong>ha-reefbeat-component</strong><span>Los aparatos Red Sea ReefBeat en Home Assistant, en local y sin nube.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/ha-aquamedic-component" data-repo="ha-aquamedic-component" data-links="ha-reef-blueprints ha-reef-card reef-colorimeter" style="--a:65.4545deg;--x:82.75%;--y:35.05%;--c:#1e6bb8">
+    <img src="{{ '/assets/flower/ha-aquamedic-component.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">Aqua Medic</span>
+    <span class="eco-text"><strong>ha-aquamedic-component</strong><span>Bombas de movimiento, de retorno, dosificadoras y skimmers Aqua Medic, mediante la API de Gizwits.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/ha-vson-component" data-repo="ha-vson-component" data-links="ha-reef-blueprints ha-reef-card" style="--a:98.1818deg;--x:85.63%;--y:55.12%;--c:#1e6bb8">
+    <img src="{{ '/assets/flower/ha-vson-component.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">VSON</span>
+    <span class="eco-text"><strong>ha-vson-component</strong><span>Comederos automáticos VSON, a través de la nube del fabricante o en local tras reflashearlos con ESPHome.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/ha-reef-maintenance-component" data-repo="ha-reef-maintenance-component" data-links="ha-reef-blueprints ha-reef-card" style="--a:130.909deg;--x:77.21%;--y:73.57%;--c:#1e6bb8">
+    <img src="{{ '/assets/flower/ha-reef-maintenance-component.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">Maintenance</span>
+    <span class="eco-text"><strong>ha-reef-maintenance-component</strong><span>Limpieza y desgaste de los equipos con los que Home Assistant no sabe hablar.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/reef-colorimeter" data-repo="reef-colorimeter" data-links="ha-reeftank-component ha-reefbeat-component ha-aquamedic-component" style="--a:163.636deg;--x:60.14%;--y:84.54%;--c:#1e6bb8">
+    <img src="{{ '/assets/flower/reef-colorimeter.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">Colorimeter</span>
+    <span class="eco-text"><strong>reef-colorimeter</strong><span>Lee los test de agua colorimétricos en lugar del ojo, en una cámara impresa en 3D, y trae la nueva dosis que proponen las bombas dosificadoras. En desarrollo.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/reef-co2-scrubber" data-repo="reef-co2-scrubber" data-links="" style="--a:196.364deg;--x:39.86%;--y:84.54%;--c:#1e6bb8">
+    <img src="{{ '/assets/flower/reef-co2-scrubber.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">CO₂ Scrubber</span>
+    <span class="eco-text"><strong>reef-co2-scrubber</strong><span>Sube el pH retirando el CO₂ del aire del skimmer, con seguimiento en Home Assistant. En desarrollo.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/ha-reef-blueprints" data-repo="ha-reef-blueprints" data-links="ha-reefbeat-component ha-aquamedic-component ha-vson-component ha-reef-maintenance-component" style="--a:229.091deg;--x:22.79%;--y:73.57%;--c:#a86a00">
+    <img src="{{ '/assets/flower/ha-reef-blueprints.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">Blueprints</span>
+    <span class="eco-text"><strong>ha-reef-blueprints</strong><span>Automatizaciones compartidas: mantenimiento atrasado, aparato inaccesible, prueba del calentador.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/reefbeatEnergyBackup" data-repo="reefbeatEnergyBackup" data-links="ha-reef-card ha-reefbeat-component" style="--a:261.818deg;--x:14.37%;--y:55.12%;--c:#a86a00">
+    <img src="{{ '/assets/flower/reefbeatEnergyBackup.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">Energy Backup</span>
+    <span class="eco-text"><strong>reefbeatEnergyBackup</strong><span>Servicio en Raspberry Pi que mantiene el equipo vital del acuario durante un corte de luz.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/reeftank-catalog" data-repo="reeftank-catalog" data-links="ha-reeftank-component" style="--a:294.545deg;--x:17.25%;--y:35.05%;--c:#c8431f">
+    <img src="{{ '/assets/flower/reeftank-catalog.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">Catalog</span>
+    <span class="eco-text"><strong>reeftank-catalog</strong><span>Las fichas de peces, invertebrados y plantas que usa la vista del acuario.</span></span>
+  </a>
+  <a class="eco-petal" href="https://github.com/Elwinmage/ha-reeftank-component" data-repo="ha-reeftank-component" data-links="reeftank-catalog ha-reef-card reef-colorimeter" style="--a:327.273deg;--x:30.54%;--y:19.71%;--c:#c8431f">
+    <img src="{{ '/assets/flower/ha-reeftank-component.webp' | relative_url }}" width="192" height="192" alt="" loading="lazy" />
+    <span class="eco-name">ReefTank</span>
+    <span class="eco-text"><strong>ha-reeftank-component</strong><span>El propio acuario: escenas, seres vivos y seguimiento de los parámetros del agua.</span></span>
+  </a>
+</nav>
+
+<!-- generated:flower:end -->
+
 {% include toc-generator.html %}
 
 * Table of Contents / Sommaire
@@ -200,6 +268,20 @@ Bombas de movimiento, bombas de retorno, skimmers, reactores — todo lo que lim
 
 La integración detrás de la tarjeta de acuario de ha-reef-card: su foto, el agua iluminada por sus lámparas reales, peces y corales animados, y sus dispositivos y entidades encima. Guarda los acuarios, sus imágenes y su fauna, y registra las alimentaciones.
 
+<figure style="margin: 20px 0;">
+<video width="100%" controls preload="none" playsinline poster="assets/videos/aquarium-freshwater-poster.webp" style="border-radius: 8px; background: #000;">
+  <source src="assets/videos/aquarium-freshwater.mp4" type="video/mp4">
+</video>
+<figcaption><em>De una foto a un acuario de agua dulce</em></figcaption>
+</figure>
+
+<figure style="margin: 20px 0;">
+<video width="100%" controls preload="none" playsinline poster="assets/videos/aquarium-reef-poster.webp" style="border-radius: 8px; background: #000;">
+  <source src="assets/videos/aquarium-reef.mp4" type="video/mp4">
+</video>
+<figcaption><em>De una foto a un arrecife de 2000 L</em></figcaption>
+</figure>
+
 **Funciones principales:**
 
 - Contornee el agua, la arena y las rocas en su propia foto — o dibuje el acuario con texturas de roca y arena
@@ -256,6 +338,8 @@ La **Reef Card** para Home Assistant te ayuda a gestionar tu acuario de arrecife
 | **Aqua Medic DC Runner (return, skimmer)** | ✅ | Vista de bomba de retorno o de skimmer según el rol de la integración, velocidad, fallos, editor de programa por franjas |
 | **Aqua Medic Reefdoser EVO 3 / EVO 5** | ✅ | La misma vista que la ReefDose: botella de suplemento y tubo de color por canal, nivel y días restantes, progreso de la dosis diaria, dosificación manual, editor del programa de dosis, calibración, cola de próximas dosis |
 | **Aqua Medic Reefdoser EVO 1** | 🧪 | La misma vista que la ReefDose: botella de suplemento y tubo de color por canal, nivel y días restantes, progreso de la dosis diaria, dosificación manual, editor del programa de dosis, calibración, cola de próximas dosis |
+| **Chihiros dosing pumps (2 / 4 heads)** | ✅ | La misma vista que la Reefdoser EVO, por Bluetooth mediante una integración chihiros y ha-reeftank-component: suplemento, editor de programa, dosificación asistida, tareas de mantenimiento |
+| **Seneye Reef / Home / Pond** | ✅ | Anillos o indicadores de temperatura, pH, NH3, O2 y luz, tendencias, rangos de los parámetros del agua, alimenta las medidas del acuario |
 | **Energy Backup (reefbeatEnergyBackup)** | ✅ | Flujos de energía de la red, la batería y las bombas, dibujados con Power Flow Card Plus |
 | **VSON fish feeder (hacked, ESPHome)** | ✅ | Imagen viva del comedero, franjas de alimentación, aviso de reserva, alimentar ahora |
 | **Aquarium view (ha-reeftank-component)** | ✅ | La foto de su acuario con dispositivos y entidades en vivo, agua teñida por sus lámparas, peces y corales animados, editor de escena de siete pestañas |
@@ -309,6 +393,13 @@ La **Reef Card** para Home Assistant te ayuda a gestionar tu acuario de arrecife
 <td><a href="https://www.youtube.com/watch?v=MyXz5AVbtJI"><img src="https://img.youtube.com/vi/MyXz5AVbtJI/0.jpg" alt="Demo House View (vista 3D de la casa)" width="300"/></a><br/><em>Demo House View (vista 3D de la casa)</em></td>
 </tr>
 </table>
+
+<figure style="margin: 20px 0;">
+<video width="100%" controls preload="none" playsinline poster="assets/videos/assisted-dosing-poster.webp" style="border-radius: 8px; background: #000;">
+  <source src="assets/videos/assisted-dosing.mp4" type="video/mp4">
+</video>
+<figcaption><em>Dosificación asistida: KH, yodo y reef-colorimeter en tres bombas dosificadoras</em></figcaption>
+</figure>
 
 <!-- generated:card-videos:end -->
 
@@ -381,14 +472,35 @@ Le avisa en el móvil de los mantenimientos vencidos, encontrados por el atribut
 
 **Lee sus tests de agua en lugar del ojo.**
 
+🚧 **En desarrollo**
+
 [![GH-release](https://img.shields.io/github/v/release/Elwinmage/reef-colorimeter.svg?style=flat-square)](https://github.com/Elwinmage/reef-colorimeter/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-Una cámara impresa en 3D y una placa ESP32-S3 con cámara: el vial se lee bajo una luz siempre igual frente a la escala de colores de su kit, fotografiada una sola vez. Temporizadores de reacción, reconocimiento del test por su color, solo (pantalla y botones), desde su propia página o desde Home Assistant. Cada valor se registra en ha-reeftank-component y vuelve con su tendencia y la dosis que una ReefDose (redsea) o una Reefdoser EVO (aquamedic) en dosificación asistida propone a partir de él: sí la ajusta en la bomba, no la deja pendiente.
+Una cámara impresa en 3D y una placa ESP32-S3 con cámara: el vial se lee bajo una luz siempre igual frente a la escala de colores de su kit, fotografiada una sola vez. Temporizadores de reacción, reconocimiento del test por su color, solo (pantalla y botones), desde su propia página o desde Home Assistant. Cada valor se registra en ha-reeftank-component y vuelve con su tendencia y la dosis que una ReefDose (redsea), una Reefdoser EVO (aquamedic) o una bomba Chihiros (reeftank) en dosificación asistida propone a partir de él: sí la ajusta en la bomba, no la deja pendiente.
 
 **Instalación:** piezas impresas, y luego una imagen lista grabada desde el navegador (ESPHome); la guía, en ocho idiomas, está en el repositorio.
 
 <!-- generated:colorimeter:end -->
+
+---
+
+<!-- generated:scrubber:start -->
+
+#### 🫧 [reef-co2-scrubber](https://github.com/Elwinmage/reef-co2-scrubber)
+
+**Sube el pH del acuario retirando el CO₂ del aire del skimmer.**
+
+🚧 **En desarrollo**
+
+[![GH-release](https://img.shields.io/github/v/release/Elwinmage/reef-co2-scrubber.svg?style=flat-square)](https://github.com/Elwinmage/reef-co2-scrubber/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+Un depurador de CO₂ con recirculación (cal sodada) impreso en 3D: el aire del vaso del skimmer vuelve a pasar por la cal sodada en lugar de salir a la habitación. Con su trampa de agua y su seguimiento en Home Assistant: desgaste de la cal sodada visto por una cámara, caudal de aire y nivel de la trampa, su propia tarjeta Lovelace y un blueprint para las tres alertas.
+
+**Instalación:** piezas impresas (STL y STEP) y después el firmware (MQTT o ESPHome); la guía está en inglés y en francés.
+
+<!-- generated:scrubber:end -->
 
 ---
 
@@ -476,7 +588,7 @@ Un sistema de almacenamiento para los kits de test de agua de arrecife Red Sea.
 
 ## 💬 Contacto y soporte
 
-- **Preguntas y peticiones de funciones:** abra una discusión en el proyecto correspondiente — [ha-reefbeat-component](https://github.com/Elwinmage/ha-reefbeat-component/discussions) · [ha-aquamedic-component](https://github.com/Elwinmage/ha-aquamedic-component/discussions) · [ha-reef-card](https://github.com/Elwinmage/ha-reef-card/discussions) · [ha-reef-maintenance-component](https://github.com/Elwinmage/ha-reef-maintenance-component/issues) · [ha-reeftank-component](https://github.com/Elwinmage/ha-reeftank-component/issues) · [reeftank-catalog](https://github.com/Elwinmage/reeftank-catalog/issues) · [reefbeatEnergyBackup](https://github.com/Elwinmage/reefbeatEnergyBackup/issues) · [ha-reef-blueprints](https://github.com/Elwinmage/ha-reef-blueprints/issues) · [reef-colorimeter](https://github.com/Elwinmage/reef-colorimeter/issues)
+- **Preguntas y peticiones de funciones:** abra una discusión en el proyecto correspondiente — [ha-reefbeat-component](https://github.com/Elwinmage/ha-reefbeat-component/discussions) · [ha-aquamedic-component](https://github.com/Elwinmage/ha-aquamedic-component/discussions) · [ha-reef-card](https://github.com/Elwinmage/ha-reef-card/discussions) · [ha-reef-maintenance-component](https://github.com/Elwinmage/ha-reef-maintenance-component/issues) · [ha-reeftank-component](https://github.com/Elwinmage/ha-reeftank-component/issues) · [reeftank-catalog](https://github.com/Elwinmage/reeftank-catalog/issues) · [reefbeatEnergyBackup](https://github.com/Elwinmage/reefbeatEnergyBackup/issues) · [ha-reef-blueprints](https://github.com/Elwinmage/ha-reef-blueprints/issues) · [reef-colorimeter](https://github.com/Elwinmage/reef-colorimeter/issues) · [reef-co2-scrubber](https://github.com/Elwinmage/reef-co2-scrubber/issues)
 - **Informes de errores:** abra una issue en ese mismo proyecto, con los detalles.
 - **Apoyar el proyecto:** [![BuyMeCoffee](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg?style=flat-square)](https://paypal.me/Elwinmage)
 

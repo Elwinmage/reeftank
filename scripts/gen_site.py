@@ -11,6 +11,7 @@ What it owns:
   * the ha-reef-maintenance-component section, which did not exist
   * the ha-reeftank-component section (with its catalog)
   * the reef-colorimeter section, after the blueprints
+  * the reef-co2-scrubber section, after the colorimeter
   * the 3D models listed after the impeller tool (MODELS)
   * the device tables of the three integrations and of the card
   * the status legend, normalised on the one used by the READMEs
@@ -109,6 +110,8 @@ CARD_DEVICES = [
     ("Aqua Medic DC Runner (return, skimmer)", OK, "runner"),
     ("Aqua Medic Reefdoser EVO 3 / EVO 5", OK, "evo"),
     ("Aqua Medic Reefdoser EVO 1", UNTESTED, "evo"),
+    ("Chihiros dosing pumps (2 / 4 heads)", OK, "chihiros"),
+    ("Seneye Reef / Home / Pond", OK, "seneye"),
     ("Energy Backup (reefbeatEnergyBackup)", OK, "backup"),
     ("VSON fish feeder (hacked, ESPHome)", OK, "feeder"),
     ("Aquarium view (ha-reeftank-component)", OK, "aquarium"),
@@ -514,6 +517,8 @@ CARD_HIGHLIGHTS = {
         "drift": "Pump speed on the picture, faults, feed pause, time-slot program editor",
         "runner": "Return or skimmer pump view following the integration's role, speed, faults, time-slot program editor",
         "evo": "Same view as the ReefDose: supplement bottle and coloured tube per channel, level and days left, daily dose progress, manual run, dose table editor, calibration, upcoming dose queue",
+        "chihiros": "Same view as the Reefdoser EVO, over Bluetooth through a chihiros integration and ha-reeftank-component: supplement, program editor, assisted dosing, maintenance tasks",
+        "seneye": "Rings or gauges for temperature, pH, NH3, O2 and light, trends, water parameter bands, feeds the tests of the aquarium",
         "backup": "Power flows of the mains, the battery and the pumps, drawn with Power Flow Card Plus",
         "feeder": "Live picture of the feeder, feeding slots, reserve warning, feed now",
         "aquarium": "Your tank photo with live devices and entities, water tinted by your lamps, animated fish and corals, seven-tab scene editor",
@@ -531,6 +536,8 @@ CARD_HIGHLIGHTS = {
         "drift": "Vitesse de la pompe sur l'image, défauts, pause nourrissage, éditeur de programme par créneaux",
         "runner": "Vue pompe de remontée ou d'écumeur selon le rôle de l'intégration, vitesse, défauts, éditeur de programme par créneaux",
         "evo": "Même vue que la ReefDose : flacon de supplément et tuyau coloré par canal, niveau et jours restants, progression de la dose du jour, dosage manuel, éditeur du programme de doses, calibration, file des prochaines doses",
+        "chihiros": "Même vue que la Reefdoser EVO, en Bluetooth via une intégration chihiros et ha-reeftank-component : supplément, éditeur de programme, dosage assisté, tâches d'entretien",
+        "seneye": "Anneaux ou jauges pour la température, le pH, le NH3, l'O2 et la lumière, tendances, plages des paramètres d'eau, alimente les mesures de l'aquarium",
         "backup": "Flux d'énergie du secteur, de la batterie et des pompes, dessinés avec Power Flow Card Plus",
         "feeder": "Image vivante du distributeur, créneaux de nourrissage, alerte de réserve, nourrir maintenant",
         "aquarium": "La photo de votre bac avec appareils et entités en direct, l'eau teintée par vos lampes, poissons et coraux animés, éditeur de scène en sept onglets",
@@ -548,6 +555,8 @@ CARD_HIGHLIGHTS = {
         "drift": "Pumpendrehzahl im Bild, Störungen, Fütterungspause, Zeitfenster-Programm-Editor",
         "runner": "Ansicht als Förder- oder Abschäumerpumpe je nach Rolle in der Integration, Drehzahl, Störungen, Zeitfenster-Programm-Editor",
         "evo": "Gleiche Ansicht wie die ReefDose: Supplement-Flasche und farbiger Schlauch pro Kanal, Füllstand und verbleibende Tage, Fortschritt der Tagesdosis, manuelles Dosieren, Editor des Dosierprogramms, Kalibrierung, Warteschlange der nächsten Dosen",
+        "chihiros": "Gleiche Ansicht wie beim Reefdoser EVO, per Bluetooth über eine chihiros-Integration und ha-reeftank-component: Ergänzung, Programmeditor, assistierte Dosierung, Wartungsaufgaben",
+        "seneye": "Ringe oder Anzeigen für Temperatur, pH, NH3, O2 und Licht, Tendenzen, Bereiche der Wasserwerte, speist die Messwerte des Aquariums",
         "backup": "Energieflüsse von Netz, Batterie und Pumpen, gezeichnet mit Power Flow Card Plus",
         "feeder": "Lebendiges Bild des Automaten, Fütterungsplätze, Vorratswarnung, Jetzt füttern",
         "aquarium": "Das Foto Ihres Beckens mit Live-Geräten und -Entitäten, vom Licht Ihrer Lampen getöntes Wasser, animierte Fische und Korallen, Szeneneditor mit sieben Reitern",
@@ -565,6 +574,8 @@ CARD_HIGHLIGHTS = {
         "drift": "Velocidad de la bomba en la imagen, fallos, pausa de alimentación, editor de programa por franjas",
         "runner": "Vista de bomba de retorno o de skimmer según el rol de la integración, velocidad, fallos, editor de programa por franjas",
         "evo": "La misma vista que la ReefDose: botella de suplemento y tubo de color por canal, nivel y días restantes, progreso de la dosis diaria, dosificación manual, editor del programa de dosis, calibración, cola de próximas dosis",
+        "chihiros": "La misma vista que la Reefdoser EVO, por Bluetooth mediante una integración chihiros y ha-reeftank-component: suplemento, editor de programa, dosificación asistida, tareas de mantenimiento",
+        "seneye": "Anillos o indicadores de temperatura, pH, NH3, O2 y luz, tendencias, rangos de los parámetros del agua, alimenta las medidas del acuario",
         "backup": "Flujos de energía de la red, la batería y las bombas, dibujados con Power Flow Card Plus",
         "feeder": "Imagen viva del comedero, franjas de alimentación, aviso de reserva, alimentar ahora",
         "aquarium": "La foto de su acuario con dispositivos y entidades en vivo, agua teñida por sus lámparas, peces y corales animados, editor de escena de siete pestañas",
@@ -582,6 +593,8 @@ CARD_HIGHLIGHTS = {
         "drift": "Velocità della pompa sull'immagine, guasti, pausa alimentazione, editor del programma a fasce orarie",
         "runner": "Vista pompa di risalita o dello schiumatoio secondo il ruolo nell'integrazione, velocità, guasti, editor del programma a fasce orarie",
         "evo": "La stessa vista della ReefDose: flacone di integratore e tubo colorato per canale, livello e giorni rimanenti, avanzamento della dose giornaliera, dosaggio manuale, editor del programma di dosaggio, calibrazione, coda delle prossime dosi",
+        "chihiros": "La stessa vista della Reefdoser EVO, via Bluetooth tramite un'integrazione chihiros e ha-reeftank-component: integratore, editor del programma, dosaggio assistito, attività di manutenzione",
+        "seneye": "Anelli o indicatori per temperatura, pH, NH3, O2 e luce, tendenze, intervalli dei parametri dell'acqua, alimenta le misure dell'acquario",
         "backup": "Flussi di energia di rete, batteria e pompe, disegnati con Power Flow Card Plus",
         "feeder": "Immagine viva della mangiatoia, fasce di alimentazione, avviso riserva, alimenta ora",
         "aquarium": "La foto della tua vasca con dispositivi ed entità in tempo reale, acqua tinta dalle tue lampade, pesci e coralli animati, editor di scena a sette schede",
@@ -599,6 +612,8 @@ CARD_HIGHLIGHTS = {
         "drift": "Prędkość pompy na obrazie, usterki, pauza karmienia, edytor programu w przedziałach czasu",
         "runner": "Widok pompy powrotnej lub odpieniacza zgodnie z rolą w integracji, prędkość, usterki, edytor programu w przedziałach czasu",
         "evo": "Ten sam widok co ReefDose: butelka suplementu i kolorowy wężyk na kanał, poziom i pozostałe dni, postęp dawki dziennej, dozowanie ręczne, edytor programu dawek, kalibracja, kolejka następnych dawek",
+        "chihiros": "Ten sam widok co Reefdoser EVO, przez Bluetooth za pośrednictwem integracji chihiros i ha-reeftank-component: suplement, edytor programu, dozowanie wspomagane, zadania konserwacyjne",
+        "seneye": "Pierścienie lub wskaźniki temperatury, pH, NH3, O2 i światła, trendy, zakresy parametrów wody, zasila pomiary akwarium",
         "backup": "Przepływy energii sieci, baterii i pomp, rysowane przez Power Flow Card Plus",
         "feeder": "Żywy obraz karmnika, sloty karmienia, ostrzeżenie o zapasie, nakarm teraz",
         "aquarium": "Zdjęcie akwarium z urządzeniami i encjami na żywo, woda zabarwiona przez Twoje lampy, animowane ryby i koralowce, edytor sceny z siedmioma zakładkami",
@@ -616,6 +631,8 @@ CARD_HIGHLIGHTS = {
         "drift": "Velocidade da bomba na imagem, falhas, pausa de alimentação, editor de programa por faixas horárias",
         "runner": "Vista de bomba de retorno ou de escumador segundo o papel na integração, velocidade, falhas, editor de programa por faixas horárias",
         "evo": "A mesma vista da ReefDose: frasco de suplemento e tubo colorido por canal, nível e dias restantes, progresso da dose diária, doseamento manual, editor do programa de doses, calibração, fila das próximas doses",
+        "chihiros": "A mesma vista do Reefdoser EVO, por Bluetooth através de uma integração chihiros e do ha-reeftank-component: suplemento, editor de programa, dosagem assistida, tarefas de manutenção",
+        "seneye": "Anéis ou indicadores de temperatura, pH, NH3, O2 e luz, tendências, faixas dos parâmetros da água, alimenta as medições do aquário",
         "backup": "Fluxos de energia da rede, da bateria e das bombas, desenhados com Power Flow Card Plus",
         "feeder": "Imagem viva do alimentador, períodos de alimentação, aviso de reserva, alimentar agora",
         "aquarium": "A foto do seu aquário com dispositivos e entidades em direto, água tingida pelas suas lâmpadas, peixes e corais animados, editor de cena com sete separadores",
@@ -817,39 +834,90 @@ VIDEO_LABELS = {
 COLORIMETER = {
     'en': (
         'Reads your water tests in place of the eye.',
-        'A 3D-printed chamber and an ESP32-S3 camera board: the vial is read under always the same light against the colour chart of its kit, photographed once. Reaction timers, recognition of the test from its colour, on its own (screen and buttons), from its own page or from Home Assistant. Each value is recorded in ha-reeftank-component and comes back with its trend and the dose a ReefDose (redsea) or a Reefdoser EVO (aquamedic) in assisted dosing proposes from it: yes sets it on the pump, no leaves it pending.',
+        'A 3D-printed chamber and an ESP32-S3 camera board: the vial is read under always the same light against the colour chart of its kit, photographed once. Reaction timers, recognition of the test from its colour, on its own (screen and buttons), from its own page or from Home Assistant. Each value is recorded in ha-reeftank-component and comes back with its trend and the dose a ReefDose (redsea), a Reefdoser EVO (aquamedic) or a Chihiros pump (reeftank) in assisted dosing proposes from it: yes sets it on the pump, no leaves it pending.',
         '**Installation:** printed parts, then a ready-made image flashed from the browser (ESPHome); the guide, in eight languages, is in the repository.',
     ),
     'fr': (
         "Lit vos tests d'eau à la place de l'œil.",
-        "Une chambre imprimée en 3D et une carte ESP32-S3 avec caméra : la fiole est lue sous une lumière toujours identique, face à l'échelle de couleurs de son kit, photographiée une fois. Minuteries de réaction, reconnaissance du test à sa couleur, seul (écran et boutons), depuis sa propre page ou depuis Home Assistant. Chaque valeur est enregistrée dans ha-reeftank-component et revient avec sa tendance et la dose qu'une ReefDose (redsea) ou une Reefdoser EVO (aquamedic) en dosage assisté en déduit : oui la règle sur la pompe, non la laisse en attente.",
+        "Une chambre imprimée en 3D et une carte ESP32-S3 avec caméra : la fiole est lue sous une lumière toujours identique, face à l'échelle de couleurs de son kit, photographiée une fois. Minuteries de réaction, reconnaissance du test à sa couleur, seul (écran et boutons), depuis sa propre page ou depuis Home Assistant. Chaque valeur est enregistrée dans ha-reeftank-component et revient avec sa tendance et la dose qu'une ReefDose (redsea), une Reefdoser EVO (aquamedic) ou une pompe Chihiros (reeftank) en dosage assisté en déduit : oui la règle sur la pompe, non la laisse en attente.",
         '**Installation :** pièces imprimées, puis une image toute prête flashée depuis le navigateur (ESPHome) ; le guide, en huit langues, est dans le dépôt.',
     ),
     'de': (
         'Liest Ihre Wassertests anstelle des Auges.',
-        'Eine 3D-gedruckte Kammer und ein ESP32-S3-Board mit Kamera: Die Küvette wird unter immer demselben Licht gegen die Farbskala ihres Tests gelesen, die einmal fotografiert wurde. Reaktions-Timer, Erkennung des Tests an seiner Farbe, allein (Display und Tasten), über die eigene Seite oder aus Home Assistant. Jeder Wert wird in ha-reeftank-component gespeichert und kommt mit seiner Tendenz und der Dosis zurück, die eine ReefDose (redsea) oder ein Reefdoser EVO (aquamedic) in assistierter Dosierung daraus vorschlägt: Ja stellt sie an der Pumpe ein, Nein lässt sie ausstehen.',
+        'Eine 3D-gedruckte Kammer und ein ESP32-S3-Board mit Kamera: Die Küvette wird unter immer demselben Licht gegen die Farbskala ihres Tests gelesen, die einmal fotografiert wurde. Reaktions-Timer, Erkennung des Tests an seiner Farbe, allein (Display und Tasten), über die eigene Seite oder aus Home Assistant. Jeder Wert wird in ha-reeftank-component gespeichert und kommt mit seiner Tendenz und der Dosis zurück, die eine ReefDose (redsea), ein Reefdoser EVO (aquamedic) oder eine Chihiros-Pumpe (reeftank) in assistierter Dosierung daraus vorschlägt: Ja stellt sie an der Pumpe ein, Nein lässt sie ausstehen.',
         '**Installation:** Druckteile, dann ein fertiges Image, im Browser geflasht (ESPHome); die Anleitung in acht Sprachen liegt im Repository.',
     ),
     'es': (
         'Lee sus tests de agua en lugar del ojo.',
-        'Una cámara impresa en 3D y una placa ESP32-S3 con cámara: el vial se lee bajo una luz siempre igual frente a la escala de colores de su kit, fotografiada una sola vez. Temporizadores de reacción, reconocimiento del test por su color, solo (pantalla y botones), desde su propia página o desde Home Assistant. Cada valor se registra en ha-reeftank-component y vuelve con su tendencia y la dosis que una ReefDose (redsea) o una Reefdoser EVO (aquamedic) en dosificación asistida propone a partir de él: sí la ajusta en la bomba, no la deja pendiente.',
+        'Una cámara impresa en 3D y una placa ESP32-S3 con cámara: el vial se lee bajo una luz siempre igual frente a la escala de colores de su kit, fotografiada una sola vez. Temporizadores de reacción, reconocimiento del test por su color, solo (pantalla y botones), desde su propia página o desde Home Assistant. Cada valor se registra en ha-reeftank-component y vuelve con su tendencia y la dosis que una ReefDose (redsea), una Reefdoser EVO (aquamedic) o una bomba Chihiros (reeftank) en dosificación asistida propone a partir de él: sí la ajusta en la bomba, no la deja pendiente.',
         '**Instalación:** piezas impresas, y luego una imagen lista grabada desde el navegador (ESPHome); la guía, en ocho idiomas, está en el repositorio.',
     ),
     'it': (
         "Legge i vostri test dell'acqua al posto dell'occhio.",
-        'Una camera stampata in 3D e una scheda ESP32-S3 con fotocamera: la provetta viene letta sotto una luce sempre uguale di fronte alla scala dei colori del suo kit, fotografata una volta. Timer di reazione, riconoscimento del test dal colore, da solo (schermo e pulsanti), dalla sua pagina o da Home Assistant. Ogni valore viene registrato in ha-reeftank-component e torna con la sua tendenza e la dose che una ReefDose (redsea) o una Reefdoser EVO (aquamedic) in dosaggio assistito ne ricava: sì la imposta sulla pompa, no la lascia in sospeso.',
+        'Una camera stampata in 3D e una scheda ESP32-S3 con fotocamera: la provetta viene letta sotto una luce sempre uguale di fronte alla scala dei colori del suo kit, fotografata una volta. Timer di reazione, riconoscimento del test dal colore, da solo (schermo e pulsanti), dalla sua pagina o da Home Assistant. Ogni valore viene registrato in ha-reeftank-component e torna con la sua tendenza e la dose che una ReefDose (redsea), una Reefdoser EVO (aquamedic) o una pompa Chihiros (reeftank) in dosaggio assistito ne ricava: sì la imposta sulla pompa, no la lascia in sospeso.',
         "**Installazione:** pezzi stampati, poi un'immagine pronta programmata dal browser (ESPHome); la guida, in otto lingue, è nel repository.",
     ),
     'pl': (
         'Odczytuje testy wody zamiast oka.',
-        'Komora wydrukowana w 3D i płytka ESP32-S3 z kamerą: fiolka jest odczytywana w zawsze tym samym świetle względem skali barw swojego zestawu, sfotografowanej raz. Liczniki czasu reakcji, rozpoznawanie testu po kolorze, samodzielnie (ekran i przyciski), z własnej strony albo z Home Assistant. Każda wartość jest zapisywana w ha-reeftank-component i wraca z trendem oraz dawką, którą proponuje z niej ReefDose (redsea) lub Reefdoser EVO (aquamedic) w dozowaniu wspomaganym: tak ustawia ją na pompie, nie zostawia ją do decyzji.',
+        'Komora wydrukowana w 3D i płytka ESP32-S3 z kamerą: fiolka jest odczytywana w zawsze tym samym świetle względem skali barw swojego zestawu, sfotografowanej raz. Liczniki czasu reakcji, rozpoznawanie testu po kolorze, samodzielnie (ekran i przyciski), z własnej strony albo z Home Assistant. Każda wartość jest zapisywana w ha-reeftank-component i wraca z trendem oraz dawką, którą proponuje z niej ReefDose (redsea), Reefdoser EVO (aquamedic) lub pompa Chihiros (reeftank) w dozowaniu wspomaganym: tak ustawia ją na pompie, nie zostawia ją do decyzji.',
         '**Instalacja:** części drukowane, potem gotowy obraz wgrany z przeglądarki (ESPHome); instrukcja w ośmiu językach jest w repozytorium.',
     ),
     'pt': (
         'Lê os seus testes de água no lugar do olho.',
-        'Uma câmara impressa em 3D e uma placa ESP32-S3 com câmara: o frasco é lido sob uma luz sempre igual em frente à escala de cores do seu kit, fotografada uma vez. Temporizadores de reação, reconhecimento do teste pela cor, sozinho (ecrã e botões), a partir da sua própria página ou do Home Assistant. Cada valor é registado no ha-reeftank-component e volta com a sua tendência e a dose que uma ReefDose (redsea) ou um Reefdoser EVO (aquamedic) em doseamento assistido propõe a partir dele: sim define-a na bomba, não deixa-a pendente.',
+        'Uma câmara impressa em 3D e uma placa ESP32-S3 com câmara: o frasco é lido sob uma luz sempre igual em frente à escala de cores do seu kit, fotografada uma vez. Temporizadores de reação, reconhecimento do teste pela cor, sozinho (ecrã e botões), a partir da sua própria página ou do Home Assistant. Cada valor é registado no ha-reeftank-component e volta com a sua tendência e a dose que uma ReefDose (redsea), um Reefdoser EVO (aquamedic) ou uma bomba Chihiros (reeftank) em doseamento assistido propõe a partir dele: sim define-a na bomba, não deixa-a pendente.',
         '**Instalação:** peças impressas, depois uma imagem pronta gravada a partir do navegador (ESPHome); o guia, em oito idiomas, está no repositório.',
     ),
+}
+
+
+# reef-co2-scrubber: title, body, installation.
+SCRUBBER = {
+    "en": (
+        "Raises the pH of the tank by taking the CO₂ out of the skimmer's air.",
+        "A 3D-printed recirculating CO₂ scrubber (soda lime): the air of the skimmer cup goes back through the soda lime instead of being released in the room. With its water trap and its monitoring in Home Assistant: soda lime usage seen by a camera, air flow and trap level, its own Lovelace card and a blueprint for the three alerts.",
+        "**Installation:** printed parts (STL and STEP), then the firmware (MQTT or ESPHome); the guide is in English and French.",
+    ),
+    "fr": (
+        "Remonte le pH du bac en retirant le CO₂ de l'air de l'écumeur.",
+        "Un épurateur de CO₂ à recirculation (chaux sodée) imprimé en 3D : l'air du godet de l'écumeur repasse par la chaux sodée au lieu d'être rejeté dans la pièce. Avec son piège à eau et son suivi dans Home Assistant : usure de la chaux sodée vue par une caméra, débit d'air et niveau du piège, sa propre carte Lovelace et un blueprint pour les trois alertes.",
+        "**Installation :** pièces imprimées (STL et STEP), puis le firmware (MQTT ou ESPHome) ; le guide est en français et en anglais.",
+    ),
+    "de": (
+        "Hebt den pH-Wert des Beckens, indem es der Luft des Abschäumers CO₂ entzieht.",
+        "Ein 3D-gedruckter CO₂-Abscheider im Umluftbetrieb (Atemkalk): Die Luft aus dem Abschäumertopf läuft wieder durch den Atemkalk, statt in den Raum zu entweichen. Mit Wasserabscheider und Überwachung in Home Assistant: Verbrauch des Atemkalks per Kamera, Luftstrom und Füllstand des Abscheiders, eigene Lovelace-Karte und ein Blueprint für die drei Warnungen.",
+        "**Installation:** Druckteile (STL und STEP), dann die Firmware (MQTT oder ESPHome); die Anleitung gibt es auf Englisch und Französisch.",
+    ),
+    "es": (
+        "Sube el pH del acuario retirando el CO₂ del aire del skimmer.",
+        "Un depurador de CO₂ con recirculación (cal sodada) impreso en 3D: el aire del vaso del skimmer vuelve a pasar por la cal sodada en lugar de salir a la habitación. Con su trampa de agua y su seguimiento en Home Assistant: desgaste de la cal sodada visto por una cámara, caudal de aire y nivel de la trampa, su propia tarjeta Lovelace y un blueprint para las tres alertas.",
+        "**Instalación:** piezas impresas (STL y STEP) y después el firmware (MQTT o ESPHome); la guía está en inglés y en francés.",
+    ),
+    "it": (
+        "Alza il pH della vasca togliendo la CO₂ dall'aria dello schiumatoio.",
+        "Uno scrubber di CO₂ a ricircolo (calce sodata) stampato in 3D: l'aria del bicchiere dello schiumatoio ripassa nella calce sodata invece di uscire nella stanza. Con la sua trappola per l'acqua e il monitoraggio in Home Assistant: consumo della calce sodata visto da una fotocamera, flusso d'aria e livello della trappola, la sua scheda Lovelace e un blueprint per i tre avvisi.",
+        "**Installazione:** pezzi stampati (STL e STEP), poi il firmware (MQTT o ESPHome); la guida è in inglese e in francese.",
+    ),
+    "pl": (
+        "Podnosi pH akwarium, usuwając CO₂ z powietrza odpieniacza.",
+        "Wydrukowany w 3D pochłaniacz CO₂ z recyrkulacją (wapno sodowane): powietrze z kubka odpieniacza wraca przez wapno sodowane, zamiast trafiać do pokoju. Z łapaczem wody i nadzorem w Home Assistant: zużycie wapna sodowanego widziane przez kamerę, przepływ powietrza i poziom łapacza, własna karta Lovelace i blueprint trzech alertów.",
+        "**Instalacja:** części drukowane (STL i STEP), potem firmware (MQTT lub ESPHome); instrukcja jest po angielsku i francusku.",
+    ),
+    "pt": (
+        "Sobe o pH do aquário retirando o CO₂ do ar do escumador.",
+        "Um depurador de CO₂ com recirculação (cal sodada) impresso em 3D: o ar do copo do escumador volta a passar pela cal sodada em vez de sair para a divisão. Com o seu coletor de água e o seu acompanhamento no Home Assistant: consumo da cal sodada visto por uma câmara, fluxo de ar e nível do coletor, o seu próprio cartão Lovelace e um blueprint para os três alertas.",
+        "**Instalação:** peças impressas (STL e STEP) e depois o firmware (MQTT ou ESPHome); o guia está em inglês e francês.",
+    ),
+}
+
+# Status line of the projects not in service yet, with the 🚧 of the legend.
+IN_DEVELOPMENT = {
+    "en": "In development",
+    "fr": "En cours de développement",
+    "de": "In Entwicklung",
+    "es": "En desarrollo",
+    "it": "In fase di sviluppo",
+    "pl": "W trakcie tworzenia",
+    "pt": "Em desenvolvimento",
 }
 
 
@@ -1125,6 +1193,51 @@ def card_videos(lang: str, keys: list[str] | None = None) -> str:
     return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
+# Videos hosted by the site (assets/videos/<name>.mp4 and <name>-poster.webp),
+# with their caption per language. ha-reef-card keeps the same demos as animated
+# WebP in doc/img/demo/, for the documentation GitHub shows.
+SITE_VIDEOS = {
+    "assisted-dosing": {
+        "en": "Assisted dosing: KH, iodine and reef-colorimeter on three dosing pumps",
+        "fr": "Dosage assisté : KH, iode et reef-colorimeter sur trois pompes doseuses",
+        "de": "Assistierte Dosierung: KH, Iod und reef-colorimeter an drei Dosierpumpen",
+        "es": "Dosificación asistida: KH, yodo y reef-colorimeter en tres bombas dosificadoras",
+        "it": "Dosaggio assistito: KH, iodio e reef-colorimeter su tre pompe dosatrici",
+        "pl": "Dozowanie wspomagane: KH, jod i reef-colorimeter na trzech pompach dozujących",
+        "pt": "Dosagem assistida: KH, iodo e reef-colorimeter em três bombas doseadoras",
+    },
+    "aquarium-freshwater": {
+        "en": "From a photo to a freshwater tank",
+        "fr": "D'une photo à un bac d'eau douce",
+        "de": "Vom Foto zum Süßwasserbecken",
+        "es": "De una foto a un acuario de agua dulce",
+        "it": "Da una foto a una vasca d'acqua dolce",
+        "pl": "Od zdjęcia do akwarium słodkowodnego",
+        "pt": "De uma foto a um aquário de água doce",
+    },
+    "aquarium-reef": {
+        "en": "From a photo to a 2000 L reef",
+        "fr": "D'une photo à un récifal de 2000 L",
+        "de": "Vom Foto zum Riffbecken mit 2000 L",
+        "es": "De una foto a un arrecife de 2000 L",
+        "it": "Da una foto a una vasca di barriera da 2000 L",
+        "pl": "Od zdjęcia do rafy 2000 L",
+        "pt": "De uma foto a um recife de 2000 L",
+    },
+}
+
+
+def site_video(name: str, lang: str) -> str:
+    """A video of the site with its caption; nothing is loaded before a click."""
+    base = f"assets/videos/{name}"
+    return f"""<figure style="margin: 20px 0;">
+<video width="100%" controls preload="none" playsinline poster="{base}-poster.webp" style="border-radius: 8px; background: #000;">
+  <source src="{base}.mp4" type="video/mp4">
+</video>
+<figcaption><em>{SITE_VIDEOS[name][lang]}</em></figcaption>
+</figure>"""
+
+
 def blueprints_section(lang: str) -> str:
     """The shared notification blueprints, filed under Infrastructure.
 
@@ -1153,6 +1266,8 @@ def colorimeter_section(lang: str) -> str:
 
 **{title}**
 
+🚧 **{IN_DEVELOPMENT[lang]}**
+
 [![GH-release](https://img.shields.io/github/v/release/Elwinmage/reef-colorimeter.svg?style=flat-square)]({repo}/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
@@ -1160,6 +1275,25 @@ def colorimeter_section(lang: str) -> str:
 
 {install}"""
     return block("colorimeter", content)
+
+
+def scrubber_section(lang: str) -> str:
+    """The CO2 scrubber: printed parts and their monitoring, after the colorimeter."""
+    title, body, install = SCRUBBER[lang]
+    repo = "https://github.com/Elwinmage/reef-co2-scrubber"
+    content = f"""#### 🫧 [reef-co2-scrubber]({repo})
+
+**{title}**
+
+🚧 **{IN_DEVELOPMENT[lang]}**
+
+[![GH-release](https://img.shields.io/github/v/release/Elwinmage/reef-co2-scrubber.svg?style=flat-square)]({repo}/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+{body}
+
+{install}"""
+    return block("scrubber", content)
 
 
 def maintenance_section(lang: str) -> str:
@@ -1209,6 +1343,10 @@ def reeftank_section(lang: str) -> str:
 <p align="center"><img src="{preview}" width="70%" alt="ReefTank"/></p>
 
 {t["tank_intro"]}
+
+{site_video("aquarium-freshwater", lang)}
+
+{site_video("aquarium-reef", lang)}
 
 {t["maint_features"]}
 
@@ -1279,6 +1417,7 @@ def contact_section(lang: str) -> str:
         "reefbeatEnergyBackup",
         "ha-reef-blueprints",
         "reef-colorimeter",
+        "reef-co2-scrubber",
     ]
     links = " · ".join(
         [f"[{r}]({DISCUSS.format(repo=r)})" for r in with_discussions]
@@ -1396,7 +1535,7 @@ def apply(lang: str) -> None:
         text = text[:cut] + "\n" + vson_section(lang) + "\n\n---\n" + text[cut:]
 
     # Card demo videos: generated gallery replaces the static HTML table.
-    videos_html = card_videos(lang)
+    videos_html = card_videos(lang) + "\n\n" + site_video("assisted-dosing", lang)
     if START.format(name="card-videos") in text:
         pattern = re.compile(
             re.escape(START.format(name="card-videos"))
@@ -1483,6 +1622,25 @@ def apply(lang: str) -> None:
         text = (
             text[: at.start()]
             + colorimeter_section(lang)
+            + "\n\n---\n\n"
+            + text[at.start() :]
+        )
+
+    # The CO2 scrubber: right after the colorimeter, before the 3D models.
+    if START.format(name="scrubber") in text:
+        pattern = re.compile(
+            re.escape(START.format(name="scrubber"))
+            + r".*?"
+            + re.escape(END.format(name="scrubber")),
+            re.DOTALL,
+        )
+        text = pattern.sub(lambda _: scrubber_section(lang), text, count=1)
+    else:
+        at = re.search(r"^## 📐 ", text, re.MULTILINE)
+        assert at, f"{lang}: 3D models heading not found"
+        text = (
+            text[: at.start()]
+            + scrubber_section(lang)
             + "\n\n---\n\n"
             + text[at.start() :]
         )
